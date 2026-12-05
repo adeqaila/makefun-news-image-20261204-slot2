@@ -51,6 +51,7 @@ python3 main.py --out entry.png        # style A (default, risograph teal)
 python3 main.py --style B --out b.png  # navy broadsheet
 python3 main.py --style C --out c.png  # bigger type, one-line decks
 python3 main.py --style D --out d.png  # style A with the alternate Papua art
+python3 main.py --style E --out e.png  # style A with alternative lead art
 ```
 
 `main.py` is a real renderer: it draws the whole page programmatically
@@ -60,14 +61,15 @@ twice and the bytes match.
 
 ## Files
 
-- `main.py` — the renderer (styles A/B/C/D via `--style`)
+- `main.py` — the renderer (styles A/B/C/D/E via `--style`)
 - `coastline_data.py` — simplified Natural Earth 110m land polygons
   (build-time source; the coastlines are embedded in `main.py`)
 - `fonts/` — Liberation Serif/Sans (SIL OFL), bundled with system fallback
 - `LICENSE` — MIT, byte-identical to the starter kit's
-- `entry.png` — the submitted render (style A)
+- `entry.png` — the current render (style A, fix grind)
 - `candidates/` — the tournament candidates (A winner, D runner-up,
-  and the superseded v1 entry)
+  the superseded v1 entry, and the fix-grind A/E pair — local only,
+  not in the GitHub repo until the next push)
 - `shots/` — thumbnail, map and section crops used for review
 - `impact-order-41-4des-final-locked.md` — the locked final list this
   entry was built from (team source, 5 Dec 2026)

@@ -16,11 +16,21 @@ Style A (default) is the risograph broadsheet: deep teal ink, coral
 accent, gold rule, warm cream paper. Style B is a navy broadsheet.
 Style C is A with taller art and one-line decks (roomier cards).
 Style D is A with the alternate Papua composition (tents + mountains).
+Style E is A with alternative lead compositions (Kyiv flag left,
+Papua village street, Tunisia boat right) for the fix-grind
+tournament.
 
 Rebuilt from the LOCKED final list
 (impact-order-41-4des-final-locked.md, 41 items, impact order v3):
 15 scenes in v3 order, 26 ALSO briefs, 6-number strip. TSMC and
 Bitcoin are out; Paris is ALSO #41.
+
+Fix grind (12 mature items, locked 4/4, 5 Dec 2026): scenes redrawn
+as RECOGNIZABLE scenes (concrete subjects filling the art box, not
+thin abstract strips); lead art 62→76px, normal art 34→44px; Kyiv
+flag recoloured blue-over-yellow; Canada +23,900; Italy "disrupts";
+scene 9 deck corrected (Nvidia fell, then the filing delay) with
+Nasdaq −2.37% and $138.81 on the card; ALSO at 11pt.
 """
 import argparse
 import math
@@ -59,17 +69,26 @@ STYLES = {
         sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
         datecheck=(238, 222, 178),
     ),
+    "E": dict(
+        paper=(246, 238, 221), card=(255, 251, 242), ink=(14, 74, 74),
+        ink_dark=(18, 48, 46), coral=(228, 87, 46), gold=(217, 164, 65),
+        sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
+        datecheck=(238, 222, 178),
+    ),
 }
 # C differs from A only in card geometry (bigger type, one-line decks).
 # D is A with the alternate Papua composition (tents + mountains).
+# E is A with alternative lead compositions (Kyiv/Papua/Tunisia).
 GEOM = {
-    "A": dict(art_lead=62, art_norm=34, head_lead=21, head_norm=15,
+    "A": dict(art_lead=76, art_norm=44, head_lead=21, head_norm=15,
               deck_lead=11, deck_norm=10, deck_lines=2),
-    "B": dict(art_lead=62, art_norm=34, head_lead=21, head_norm=15,
+    "B": dict(art_lead=76, art_norm=44, head_lead=21, head_norm=15,
               deck_lead=11, deck_norm=10, deck_lines=2),
-    "C": dict(art_lead=62, art_norm=34, head_lead=21, head_norm=16,
+    "C": dict(art_lead=76, art_norm=44, head_lead=21, head_norm=16,
               deck_lead=11, deck_norm=11, deck_lines=1),
-    "D": dict(art_lead=62, art_norm=34, head_lead=21, head_norm=15,
+    "D": dict(art_lead=76, art_norm=44, head_lead=21, head_norm=15,
+              deck_lead=11, deck_norm=10, deck_lines=2),
+    "E": dict(art_lead=76, art_norm=44, head_lead=21, head_norm=15,
               deck_lead=11, deck_norm=10, deck_lines=2),
 }
 
@@ -250,9 +269,9 @@ SCENES = [
          src="Yonhap · KRX", chip="CONFIRMED", art="kospi"),
     dict(num=9, kicker="SAN FRANCISCO · USA", city="San Francisco",
          lon=-122.4, lat=37.8, head="OpenAI revenue ~20% below target",
-         deck="WSJ reports the shortfall; Nvidia fell 7.8% after delaying "
-              "its SEC filing.",
-         src="WSJ · Reuters", chip="CONFIRMED", art="chip"),
+         deck="Nasdaq −2.37%; Nvidia fell 7.8% to $138.81; a filing delay "
+              "followed.",
+         src="WSJ · Reuters", chip="CONFIRMED", art="sf"),
     dict(num=10, kicker="MUMBAI · INDIA", city="Mumbai", lon=72.8, lat=19.1,
          head="RBI lifts repo rate to 6.00%",
          deck="A 5–1 vote raises the rate 50bp; growth seen at 7.5%.",
@@ -273,7 +292,7 @@ SCENES = [
               "separate.",
          src="Reuters", chip="CONFIRMED", art="yoon"),
     dict(num=14, kicker="OTTAWA · CANADA", city="Ottawa", lon=-75.7, lat=45.4,
-         head="Canada adds 24,000 jobs in November",
+         head="Canada adds 23,900 jobs in November",
          deck="Jobless rate falls to 6.4% from 6.7%; full-time jobs up "
               "47,200.",
          src="StatCan · Reuters", chip="OFFICIAL", art="canada"),
@@ -288,7 +307,7 @@ BRIEFS = [
     "Monash IVF confirms patient data copied — ASX",
     "Sara testifies on Day 49 — AsiaToday · Rappler",
     "Bolton jailed 6 months; fined $2.25m — CNN · WSJ",
-    "Italy strike halts trains — Transport Ministry · ENAC",
+    "Italy strike disrupts trains — Transport Ministry · ENAC",
     "Sydney swelters at 41.7°C — ABC · BoM",
     "OECD lifts 2026 growth outlook to 3.2% — OECD",
     "Kazakhstan holds rate at 15.75% — National Bank",
@@ -345,6 +364,11 @@ CHIP_FILL = {"CONFIRMED": (14, 74, 74), "OFFICIAL": (146, 110, 20),
 # Every scene is drawn flat and simple on purpose: big shapes, silhouettes,
 # two or three colours. Heavy detail turns to mud at 300px; these stay
 # readable. Each painter gets the art box (x, y, w, h) and the palette.
+# Fix grind: every painter fills its whole art box (background + large
+# subjects, no empty sky) so the scene reads as a scene at 300px.
+
+# Ukrainian flag blue (used only for the Kyiv flag, item 11).
+UKR_BLUE = (0, 91, 172)
 
 def _sky(d, x, y, w, h, P):
     d.rectangle([x, y, x + w, y + h], fill=P["tint"])
@@ -352,89 +376,153 @@ def _sky(d, x, y, w, h, P):
 
 def art_kyiv(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    disc(d, x + w * 0.78, y + h * 0.30, h * 0.20, P["gold"])
-    # cathedral domes + towers, ink silhouette
-    d.rectangle([x + w * 0.08, y + h * 0.55, x + w * 0.92, y + h], fill=P["ink"])
-    for cx, r in ((0.22, 0.13), (0.45, 0.17), (0.68, 0.12)):
-        disc(d, x + w * cx, y + h * 0.55, h * r, P["ink"])
-        d.rectangle([x + w * cx - 1, y + h * 0.30, x + w * cx + 1, y + h * 0.55],
+    # bell tower, left
+    d.rectangle([x + w * 0.03, y + h * 0.25, x + w * 0.09, y + h], fill=P["ink"])
+    disc(d, x + w * 0.06, y + h * 0.25, h * 0.08, P["ink"])
+    d.rectangle([x + w * 0.06 - 1, y + h * 0.10, x + w * 0.06 + 1,
+                 y + h * 0.25], fill=P["ink"])
+    disc(d, x + w * 0.06, y + h * 0.10, 2, P["gold"])
+    # cathedral: long basilica + four onion domes, ink silhouette
+    d.rectangle([x + w * 0.10, y + h * 0.52, x + w * 0.82, y + h], fill=P["ink"])
+    for cx, r in ((0.22, 0.11), (0.40, 0.14), (0.58, 0.12), (0.72, 0.09)):
+        disc(d, x + w * cx, y + h * 0.52, h * r, P["ink"])
+        d.rectangle([x + w * cx - 1, y + h * 0.28, x + w * cx + 1, y + h * 0.52],
                     fill=P["ink"])
-    # flag at half-mast
-    d.rectangle([x + w * 0.86, y + h * 0.18, x + w * 0.86 + 2, y + h * 0.62],
-                fill=P["ink_dark"])
-    d.polygon([(x + w * 0.86 + 2, y + h * 0.20), (x + w * 0.99, y + h * 0.26),
-               (x + w * 0.86 + 2, y + h * 0.32)], fill=P["coral"])
+        disc(d, x + w * cx, y + h * 0.28, 2, P["gold"])
+    # arched windows on the basilica
+    for cx in (0.17, 0.31, 0.49, 0.65, 0.77):
+        d.rectangle([x + w * cx, y + h * 0.66, x + w * cx + w * 0.03,
+                     y + h * 0.86], fill=P["card"])
+    # Ukrainian flag, blue over yellow, on a pole at right (item 11:
+    # the old coral pennant read as Russian/Soviet — recoloured).
+    px = x + w * 0.90
+    d.rectangle([px, y + h * 0.10, px + 2, y + h * 0.62], fill=P["ink_dark"])
+    fx0, fx1 = px + 2, x + w * 0.985
+    d.rectangle([fx0, y + h * 0.12, fx1, y + h * 0.23], fill=UKR_BLUE)
+    d.rectangle([fx0, y + h * 0.23, fx1, y + h * 0.34], fill=P["gold"])
+    d.rectangle([fx0, y + h * 0.12, fx1, y + h * 0.34], outline=P["ink_dark"])
+
+
+def art_kyiv_alt(d, x, y, w, h, P):
+    # variant E: flag on the LEFT pole, cathedral shifted right, sun right.
+    _sky(d, x, y, w, h, P)
+    disc(d, x + w * 0.93, y + h * 0.18, h * 0.10, P["gold"])
+    d.rectangle([x + w * 0.18, y + h * 0.52, x + w * 0.95, y + h], fill=P["ink"])
+    for cx, r in ((0.32, 0.12), (0.52, 0.15), (0.72, 0.11), (0.86, 0.08)):
+        disc(d, x + w * cx, y + h * 0.52, h * r, P["ink"])
+        d.rectangle([x + w * cx - 1, y + h * 0.28, x + w * cx + 1, y + h * 0.52],
+                    fill=P["ink"])
+        disc(d, x + w * cx, y + h * 0.28, 2, P["gold"])
+    for cx in (0.26, 0.42, 0.62, 0.80, 0.90):
+        d.rectangle([x + w * cx, y + h * 0.66, x + w * cx + w * 0.03,
+                     y + h * 0.86], fill=P["card"])
+    # bell tower, right of the flag
+    d.rectangle([x + w * 0.12, y + h * 0.30, x + w * 0.17, y + h], fill=P["ink"])
+    disc(d, x + w * 0.145, y + h * 0.30, h * 0.07, P["ink"])
+    # Ukrainian flag, blue over yellow, pole at left
+    px = x + w * 0.03
+    d.rectangle([px, y + h * 0.10, px + 2, y + h * 0.62], fill=P["ink_dark"])
+    fx0, fx1 = px + 2, x + w * 0.11
+    d.rectangle([fx0, y + h * 0.12, fx1, y + h * 0.23], fill=UKR_BLUE)
+    d.rectangle([fx0, y + h * 0.23, fx1, y + h * 0.34], fill=P["gold"])
+    d.rectangle([fx0, y + h * 0.12, fx1, y + h * 0.34], outline=P["ink_dark"])
 
 
 def art_rbi(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    # bank: pediment + columns + steps
-    d.polygon([(x + w * 0.10, y + h * 0.42), (x + w * 0.50, y + h * 0.12),
-               (x + w * 0.90, y + h * 0.42)], fill=P["ink"])
-    for cx in (0.20, 0.38, 0.56, 0.74):
-        d.rectangle([x + w * cx, y + h * 0.44, x + w * cx + w * 0.07, y + h * 0.86],
-                    fill=P["ink"])
-    d.rectangle([x + w * 0.08, y + h * 0.86, x + w * 0.92, y + h * 0.93],
+    # BIG bank: pediment + columns + steps
+    d.polygon([(x + w * 0.08, y + h * 0.34), (x + w * 0.40, y + h * 0.06),
+               (x + w * 0.72, y + h * 0.34)], fill=P["ink"])
+    for cx in (0.15, 0.32, 0.49, 0.66):
+        d.rectangle([x + w * cx, y + h * 0.36, x + w * cx + w * 0.06,
+                     y + h * 0.86], fill=P["ink"])
+    d.rectangle([x + w * 0.06, y + h * 0.86, x + w * 0.74, y + h * 0.93],
                 fill=P["ink"])
-    d.rectangle([x + w * 0.05, y + h * 0.93, x + w * 0.95, y + h], fill=P["ink"])
-    # coral up arrow
-    ax, ay = x + w * 0.82, y + h * 0.30
-    d.polygon([(ax, ay - 8), (ax + 10, ay + 2), (ax + 4, ay + 2),
-               (ax + 4, ay + 12), (ax - 4, ay + 12), (ax - 4, ay + 2),
-               (ax - 10, ay + 2)], fill=P["coral"])
+    d.rectangle([x + w * 0.03, y + h * 0.93, x + w * 0.77, y + h], fill=P["ink"])
+    disc(d, x + w * 0.40, y + h * 0.22, 4, P["gold"])
+    # BIG coral up arrow, right
+    ax, ay = x + w * 0.86, y + h * 0.30
+    d.polygon([(ax, ay - 12), (ax + 13, ay + 2), (ax + 5, ay + 2),
+               (ax + 5, ay + 14), (ax - 5, ay + 14), (ax - 5, ay + 2),
+               (ax - 13, ay + 2)], fill=P["coral"])
 
 
 def art_hormuz(d, x, y, w, h, P):
     d.rectangle([x, y, x + w, y + h], fill=P["sea"])
-    d.polygon([(x, y), (x + w * 0.30, y), (x + w * 0.18, y + h),
+    # strait cliffs framing the scene
+    d.polygon([(x, y), (x + w * 0.16, y), (x + w * 0.10, y + h),
                (x, y + h)], fill=P["ink"])
-    d.polygon([(x + w, y), (x + w * 0.72, y), (x + w * 0.86, y + h),
+    d.polygon([(x + w, y), (x + w * 0.86, y), (x + w * 0.92, y + h),
                (x + w, y + h)], fill=P["ink"])
-    # tanker crossing the strait
-    d.rectangle([x + w * 0.30, y + h * 0.58, x + w * 0.70, y + h * 0.74],
+    # second tanker, smaller, behind on the left
+    d.rectangle([x + w * 0.18, y + h * 0.62, x + w * 0.36, y + h * 0.78],
+                fill=P["ink"])
+    d.rectangle([x + w * 0.20, y + h * 0.50, x + w * 0.28, y + h * 0.62],
+                fill=P["gold"])
+    # BIG tanker crossing the strait
+    d.rectangle([x + w * 0.38, y + h * 0.58, x + w * 0.80, y + h * 0.78],
                 fill=P["ink_dark"])
     for i, c in enumerate((P["coral"], P["gold"], P["coral"])):
-        d.rectangle([x + w * (0.33 + i * 0.11), y + h * 0.44,
-                     x + w * (0.42 + i * 0.11), y + h * 0.58], fill=c)
-    # spiky mine
-    mx, my, r = x + w * 0.80, y + h * 0.30, 6
-    disc(d, mx, my, r, P["coral"])
-    for ang in range(0, 360, 45):
-        a = math.radians(ang)
-        d.line([mx + r * 0.7 * math.cos(a), my + r * 0.7 * math.sin(a),
-                mx + (r + 4) * math.cos(a), my + (r + 4) * math.sin(a)],
-               fill=P["coral"], width=2)
+        d.rectangle([x + w * (0.41 + i * 0.12), y + h * 0.40,
+                     x + w * (0.50 + i * 0.12), y + h * 0.58], fill=c)
+    d.rectangle([x + w * 0.76, y + h * 0.44, x + w * 0.80, y + h * 0.58],
+                fill=P["card"])
+    # spiky mines (explosion/mine — NOT a flag/star symbol, leave as is)
+    for mx, my, r in ((x + w * 0.30, y + h * 0.28, 6),
+                      (x + w * 0.68, y + h * 0.20, 5)):
+        disc(d, mx, my, r, P["coral"])
+        for ang in range(0, 360, 45):
+            a = math.radians(ang)
+            d.line([mx + r * 0.7 * math.cos(a), my + r * 0.7 * math.sin(a),
+                    mx + (r + 5) * math.cos(a), my + (r + 5) * math.sin(a)],
+                   fill=P["coral"], width=2)
+    # waves
+    d.arc([x + w * 0.30, y + h * 0.82, x + w * 0.60, y + h * 1.05], 180, 360,
+          fill=P["card"], width=2)
 
 
 def art_payrolls(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    # falling chart
-    pts = [(x + w * 0.12, y + h * 0.25), (x + w * 0.35, y + h * 0.35),
-           (x + w * 0.55, y + h * 0.30), (x + w * 0.82, y + h * 0.72)]
-    d.line(pts, fill=P["coral"], width=4, joint="curve")
-    d.polygon([(x + w * 0.82, y + h * 0.72), (x + w * 0.70, y + h * 0.60),
-               (x + w * 0.70, y + h * 0.78)], fill=P["coral"])
-    # briefcase
-    d.rounded_rectangle([x + w * 0.12, y + h * 0.62, x + w * 0.42, y + h * 0.92],
+    # BIG briefcase, left
+    d.rounded_rectangle([x + w * 0.06, y + h * 0.60, x + w * 0.38, y + h * 0.96],
                         radius=3, fill=P["ink"])
-    d.rectangle([x + w * 0.22, y + h * 0.54, x + w * 0.32, y + h * 0.62],
+    d.rectangle([x + w * 0.17, y + h * 0.52, x + w * 0.27, y + h * 0.60],
                 outline=P["ink"], width=3)
+    d.rectangle([x + w * 0.20, y + h * 0.72, x + w * 0.24, y + h * 0.78],
+                fill=P["gold"])
+    # falling chart, full width, thick
+    pts = [(x + w * 0.42, y + h * 0.18), (x + w * 0.58, y + h * 0.30),
+           (x + w * 0.74, y + h * 0.26), (x + w * 0.94, y + h * 0.72)]
+    d.line(pts, fill=P["coral"], width=5, joint="curve")
+    for px, py in pts:
+        disc(d, px, py, 3, P["gold"])
+    d.polygon([(x + w * 0.94, y + h * 0.72), (x + w * 0.82, y + h * 0.58),
+               (x + w * 0.84, y + h * 0.78)], fill=P["coral"])
+    # descending bars under the chart end
+    for i, bh in enumerate((0.30, 0.20, 0.12)):
+        bx = x + w * (0.44 + i * 0.09)
+        d.rectangle([bx, y + h * (0.92 - bh), bx + w * 0.06, y + h * 0.92],
+                    fill=P["coral"])
 
 
 def art_kim(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    disc(d, x + w * 0.85, y + h * 0.28, h * 0.22, P["gold"])
-    # train: three cars
+    disc(d, x + w * 0.88, y + h * 0.22, h * 0.18, P["gold"])
+    # BIG train: three cars, windows lit, no stars on the cars (item 11)
     for i in range(3):
-        cx0 = x + w * (0.08 + i * 0.29)
-        d.rectangle([cx0, y + h * 0.38, cx0 + w * 0.26, y + h * 0.78],
+        cx0 = x + w * (0.04 + i * 0.31)
+        d.rectangle([cx0, y + h * 0.28, cx0 + w * 0.28, y + h * 0.80],
                     fill=P["ink"] if i != 1 else P["coral"])
         for j in range(3):
-            d.rectangle([cx0 + w * (0.04 + j * 0.07), y + h * 0.46,
-                         cx0 + w * (0.09 + j * 0.07), y + h * 0.60],
+            d.rectangle([cx0 + w * (0.04 + j * 0.08), y + h * 0.38,
+                         cx0 + w * (0.09 + j * 0.08), y + h * 0.56],
                         fill=P["card"])
-    d.rectangle([x, y + h * 0.80, x + w, y + h * 0.84], fill=P["ink_dark"])
-    for cx in (0.20, 0.50, 0.80):
+        d.rectangle([cx0, y + h * 0.28, cx0 + w * 0.28, y + h * 0.32],
+                    fill=P["gold"] if i == 1 else P["ink_dark"])
+    # roof line + tracks + wheels
+    d.rectangle([x, y + h * 0.82, x + w, y + h * 0.86], fill=P["ink_dark"])
+    d.rectangle([x, y + h * 0.90, x + w, y + h * 0.93], fill=P["ink_dark"])
+    for cx in (0.12, 0.28, 0.43, 0.59, 0.74, 0.90):
         disc(d, x + w * cx, y + h * 0.88, 3, P["ink_dark"])
 
 
@@ -475,42 +563,48 @@ def art_sydney(d, x, y, w, h, P):
                 fill=P["ink"])
 
 
-def art_chip(d, x, y, w, h, P):
+def art_sf(d, x, y, w, h, P):
+    # San Francisco skyline: five buildings + a pyramid tower, windows lit
     _sky(d, x, y, w, h, P)
-    # microchip
-    cx0, cy0 = x + w * 0.30, y + h * 0.20
-    cw, ch = w * 0.40, h * 0.60
-    for i in range(3):
-        d.line([cx0 + cw * (0.25 + i * 0.25), cy0 - 6,
-                cx0 + cw * (0.25 + i * 0.25), cy0], fill=P["gold"], width=3)
-        d.line([cx0 + cw * (0.25 + i * 0.25), cy0 + ch,
-                cx0 + cw * (0.25 + i * 0.25), cy0 + ch + 6], fill=P["gold"],
-               width=3)
-    d.rectangle([cx0, cy0, cx0 + cw, cy0 + ch], fill=P["ink"])
-    d.rectangle([cx0 + cw * 0.28, cy0 + ch * 0.28, cx0 + cw * 0.72,
-                 cy0 + ch * 0.72], fill=P["gold"])
-    # small descending bars (the slide)
-    for i, bh in enumerate((0.42, 0.30, 0.18)):
-        bx = x + w * (0.76 + i * 0.07)
-        d.rectangle([bx, y + h * (0.72 - bh), bx + w * 0.05,
-                     y + h * 0.72], fill=P["coral"])
+    for bx0, top, bw in ((0.04, 0.45, 0.16), (0.22, 0.30, 0.16),
+                         (0.62, 0.35, 0.16), (0.80, 0.50, 0.16)):
+        d.rectangle([x + w * bx0, y + h * top, x + w * (bx0 + bw), y + h],
+                    fill=P["ink"])
+        for wy in (0.55, 0.70, 0.85):
+            if wy > top + 0.08:
+                d.rectangle([x + w * (bx0 + 0.04), y + h * wy,
+                             x + w * (bx0 + bw - 0.04), y + h * (wy + 0.06)],
+                            fill=P["card"])
+    # pyramid-topped tower, centre
+    d.rectangle([x + w * 0.40, y + h * 0.40, x + w * 0.60, y + h], fill=P["ink"])
+    d.polygon([(x + w * 0.40, y + h * 0.40), (x + w * 0.50, y + h * 0.08),
+               (x + w * 0.60, y + h * 0.40)], fill=P["ink"])
+    for wy in (0.55, 0.70, 0.85):
+        d.rectangle([x + w * 0.44, y + h * wy, x + w * 0.56, y + h * (wy + 0.06)],
+                    fill=P["gold"])
+    # small descending arrow (the slide), top right
+    d.line([(x + w * 0.84, y + h * 0.12), (x + w * 0.92, y + h * 0.28)],
+           fill=P["coral"], width=3)
+    d.polygon([(x + w * 0.92, y + h * 0.28), (x + w * 0.86, y + h * 0.24),
+               (x + w * 0.92, y + h * 0.18)], fill=P["coral"])
 
 
 def art_kospi(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    # falling candlesticks
-    tops = [0.22, 0.30, 0.42, 0.58]
+    # BIG falling candlesticks, descending left to right
+    tops = [0.14, 0.26, 0.42, 0.58]
     for i, t in enumerate(tops):
-        bx = x + w * (0.12 + i * 0.16)
-        d.line([bx + 5, y + h * (t - 0.08), bx + 5, y + h * (t + 0.22)],
+        bx = x + w * (0.08 + i * 0.15)
+        d.line([bx + 6, y + h * (t - 0.06), bx + 6, y + h * (t + 0.30)],
                fill=P["ink"], width=2)
-        d.rectangle([bx, y + h * t, bx + 10, y + h * (t + 0.14)], fill=P["coral"])
-    # Seoul tower silhouette
-    d.rectangle([x + w * 0.82, y + h * 0.30, x + w * 0.85, y + h * 0.90],
+        d.rectangle([bx, y + h * t, bx + 12, y + h * (t + 0.20)], fill=P["coral"])
+    # Seoul tower silhouette, right
+    d.rectangle([x + w * 0.80, y + h * 0.22, x + w * 0.84, y + h * 0.95],
                 fill=P["ink"])
-    disc(d, x + w * 0.835, y + h * 0.28, 7, P["ink"])
-    d.rectangle([x + w * 0.72, y + h * 0.88, x + w * 0.95, y + h * 0.94],
+    disc(d, x + w * 0.82, y + h * 0.20, 8, P["ink"])
+    d.rectangle([x + w * 0.70, y + h * 0.90, x + w * 0.94, y + h * 0.96],
                 fill=P["ink"])
+    d.rectangle([x + w * 0.70, y + h * 0.96, x + w, y + h], fill=P["ink"])
 
 
 def art_chess(d, x, y, w, h, P):
@@ -604,46 +698,87 @@ def art_italy(d, x, y, w, h, P):
 
 def art_saudi(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    # radar dome on a base
-    d.rectangle([x + w * 0.10, y + h * 0.72, x + w * 0.50, y + h * 0.90],
+    # BIG dome + minaret, left; base band across the bottom
+    d.rectangle([x + w * 0.02, y + h * 0.22, x + w * 0.07, y + h * 0.95],
                 fill=P["ink"])
-    d.pieslice([x + w * 0.14, y + h * 0.30, x + w * 0.46, y + h * 0.74], 180,
+    disc(d, x + w * 0.045, y + h * 0.22, h * 0.09, P["ink"])
+    d.pieslice([x + w * 0.10, y + h * 0.18, x + w * 0.58, y + h * 0.78], 180,
                360, fill=P["ink"])
-    d.line([x + w * 0.30, y + h * 0.30, x + w * 0.30, y + h * 0.18],
-           fill=P["ink"], width=2)
-    # missile arc + burst
-    d.arc([x + w * 0.45, y + h * 0.10, x + w * 1.05, y + h * 0.70], 200, 330,
-          fill=P["coral"], width=3)
-    bx, by = x + w * 0.86, y + h * 0.22
+    d.rectangle([x + w * 0.10, y + h * 0.76, x + w * 0.58, y + h * 0.95],
+                fill=P["ink"])
+    d.rectangle([x, y + h * 0.95, x + w, y + h], fill=P["ink"])
+    # door + windows on the dome base
+    d.rectangle([x + w * 0.30, y + h * 0.80, x + w * 0.38, y + h * 0.95],
+                fill=P["card"])
+    for cx in (0.16, 0.46):
+        d.rectangle([x + w * cx, y + h * 0.80, x + w * cx + w * 0.04,
+                     y + h * 0.92], fill=P["card"])
+    # interceptor missile arc + burst, top right
+    d.arc([x + w * 0.42, y + h * 0.02, x + w * 1.02, y + h * 0.62], 200, 330,
+          fill=P["coral"], width=4)
+    bx, by = x + w * 0.86, y + h * 0.20
     for ang in range(0, 360, 45):
         a = math.radians(ang)
         d.line([bx + 5 * math.cos(a), by + 5 * math.sin(a),
-                bx + 11 * math.cos(a), by + 11 * math.sin(a)],
+                bx + 12 * math.cos(a), by + 12 * math.sin(a)],
                fill=P["gold"], width=2)
-    disc(d, bx, by, 4, P["coral"])
+    disc(d, bx, by, 5, P["coral"])
+    # small interceptor dart on the arc
+    d.polygon([(x + w * 0.66, y + h * 0.10), (x + w * 0.72, y + h * 0.16),
+               (x + w * 0.66, y + h * 0.20)], fill=P["card"])
 
 
 def art_papua(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    disc(d, x + w * 0.82, y + h * 0.26, h * 0.18, P["gold"])
-    # highland hills, ink silhouette
-    d.polygon([(x, y + h), (x + w * 0.30, y + h * 0.45), (x + w * 0.55, y + h)],
-              fill=P["ink"])
-    d.polygon([(x + w * 0.35, y + h), (x + w * 0.65, y + h * 0.38),
+    disc(d, x + w * 0.15, y + h * 0.20, h * 0.13, P["gold"])
+    # highland hills as a full-width band, ink silhouette
+    d.polygon([(x, y + h), (x, y + h * 0.62), (x + w * 0.30, y + h * 0.46),
+               (x + w * 0.60, y + h * 0.68), (x + w, y + h * 0.52),
                (x + w, y + h)], fill=P["ink"])
-    # small houses
-    for cx in (0.18, 0.42):
+    # BIG houses in a row: white walls, coral roofs, ink doors
+    for cx in (0.16, 0.44, 0.72):
         hx = x + w * cx
-        d.rectangle([hx, y + h * 0.72, hx + w * 0.12, y + h * 0.92],
+        d.rectangle([hx, y + h * 0.58, hx + w * 0.20, y + h * 0.92],
                     fill=P["card"])
-        d.polygon([(hx - 2, y + h * 0.72), (hx + w * 0.06, y + h * 0.60),
-                   (hx + w * 0.12 + 2, y + h * 0.72)], fill=P["coral"])
+        d.polygon([(hx - 3, y + h * 0.58), (hx + w * 0.10, y + h * 0.40),
+                   (hx + w * 0.20 + 3, y + h * 0.58)], fill=P["coral"])
+        d.rectangle([hx + w * 0.085, y + h * 0.74, hx + w * 0.115,
+                     y + h * 0.92], fill=P["ink_dark"])
     # walking figures (displaced people, simple silhouettes, not graphic)
-    for fx in (0.62, 0.72, 0.82):
+    for fx in (0.06, 0.34, 0.62, 0.90):
         px = x + w * fx
-        disc(d, px, y + h * 0.72, 3, P["ink_dark"])
-        d.line([px, y + h * 0.75, px, y + h * 0.90], fill=P["ink_dark"],
-               width=2)
+        disc(d, px, y + h * 0.70, 4, P["ink_dark"])
+        d.line([px, y + h * 0.74, px, y + h * 0.94], fill=P["ink_dark"],
+               width=3)
+        d.line([px, y + h * 0.94, px - 4, y + h], fill=P["ink_dark"], width=2)
+        d.line([px, y + h * 0.94, px + 4, y + h], fill=P["ink_dark"], width=2)
+
+
+def art_papua_alt(d, x, y, w, h, P):
+    # variant E: village street — houses both sides, path + figures centre.
+    _sky(d, x, y, w, h, P)
+    disc(d, x + w * 0.85, y + h * 0.20, h * 0.13, P["gold"])
+    d.polygon([(x, y + h), (x, y + h * 0.60), (x + w * 0.35, y + h * 0.48),
+               (x + w * 0.65, y + h * 0.66), (x + w, y + h * 0.54),
+               (x + w, y + h)], fill=P["ink"])
+    # houses left and right of a centre path
+    for cx in (0.04, 0.74):
+        hx = x + w * cx
+        d.rectangle([hx, y + h * 0.56, hx + w * 0.20, y + h * 0.90],
+                    fill=P["card"])
+        d.polygon([(hx - 3, y + h * 0.56), (hx + w * 0.10, y + h * 0.38),
+                   (hx + w * 0.20 + 3, y + h * 0.56)], fill=P["coral"])
+        d.rectangle([hx + w * 0.085, y + h * 0.72, hx + w * 0.115,
+                     y + h * 0.90], fill=P["ink_dark"])
+    # path down the middle + walking figures on it
+    d.polygon([(x + w * 0.42, y + h), (x + w * 0.48, y + h * 0.62),
+               (x + w * 0.56, y + h * 0.62), (x + w * 0.62, y + h)],
+              fill=P["tint"])
+    for fx in (0.46, 0.52, 0.58):
+        px = x + w * fx
+        disc(d, px, y + h * 0.68, 4, P["ink_dark"])
+        d.line([px, y + h * 0.72, px, y + h * 0.92], fill=P["ink_dark"],
+               width=3)
 
 
 def art_papua_b(d, x, y, w, h, P):
@@ -665,89 +800,138 @@ def art_papua_b(d, x, y, w, h, P):
 
 def art_tunisia(d, x, y, w, h, P):
     d.rectangle([x, y, x + w, y + h], fill=P["sea"])
-    for wy in (0.62, 0.78):
-        d.arc([x + w * 0.05, y + h * wy, x + w * 0.45, y + h * (wy + 0.22)],
-              180, 360, fill=P["card"], width=2)
-        d.arc([x + w * 0.55, y + h * wy, x + w * 0.95, y + h * (wy + 0.22)],
-              180, 360, fill=P["card"], width=2)
-    # tilted boat
-    d.polygon([(x + w * 0.28, y + h * 0.45), (x + w * 0.68, y + h * 0.55),
-               (x + w * 0.62, y + h * 0.72), (x + w * 0.34, y + h * 0.62)],
+    # waves across the whole box
+    for wy in (0.30, 0.55, 0.80):
+        d.arc([x + w * 0.05, y + h * wy, x + w * 0.45, y + h * (wy + 0.28)],
+              180, 360, fill=P["card"], width=3)
+        d.arc([x + w * 0.55, y + h * wy, x + w * 0.95, y + h * (wy + 0.28)],
+              180, 360, fill=P["card"], width=3)
+    # BIG tilted boat, hull + mast + sail, centre-left
+    d.polygon([(x + w * 0.10, y + h * 0.42), (x + w * 0.62, y + h * 0.54),
+               (x + w * 0.56, y + h * 0.74), (x + w * 0.16, y + h * 0.62)],
               fill=P["ink_dark"])
-    d.line([x + w * 0.48, y + h * 0.50, x + w * 0.48, y + h * 0.28],
-           fill=P["ink_dark"], width=2)
-    # life ring
-    d.ellipse([x + w * 0.76, y + h * 0.30, x + w * 0.92, y + h * 0.58],
+    d.rectangle([x + w * 0.20, y + h * 0.46, x + w * 0.52, y + h * 0.56],
+                fill=P["ink_dark"])
+    d.line([x + w * 0.36, y + h * 0.48, x + w * 0.36, y + h * 0.12],
+           fill=P["ink_dark"], width=3)
+    d.polygon([(x + w * 0.36, y + h * 0.14), (x + w * 0.58, y + h * 0.44),
+               (x + w * 0.36, y + h * 0.44)], fill=P["card"])
+    # BIG lifebuoy, right (a ring, not a flag — leave as is, item 11)
+    cx, cy, r = x + w * 0.82, y + h * 0.32, h * 0.20
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=P["coral"], width=5)
+    d.ellipse([cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55],
               outline=P["coral"], width=3)
-    d.ellipse([x + w * 0.81, y + h * 0.38, x + w * 0.87, y + h * 0.50],
-              outline=P["coral"], width=2)
+    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        d.rectangle([cx + sx * r * 0.78 - 3, cy + sy * r * 0.78 - 3,
+                     cx + sx * r * 0.78 + 3, cy + sy * r * 0.78 + 3],
+                    fill=P["card"])
+
+
+def art_tunisia_alt(d, x, y, w, h, P):
+    # variant E: boat big on the right, lifebuoy foreground left.
+    d.rectangle([x, y, x + w, y + h], fill=P["sea"])
+    for wy in (0.28, 0.55, 0.82):
+        d.arc([x + w * 0.05, y + h * wy, x + w * 0.45, y + h * (wy + 0.26)],
+              180, 360, fill=P["card"], width=3)
+        d.arc([x + w * 0.55, y + h * wy, x + w * 0.95, y + h * (wy + 0.26)],
+              180, 360, fill=P["card"], width=3)
+    # lifebuoy, foreground left (a ring, not a flag — leave as is)
+    cx, cy, r = x + w * 0.20, y + h * 0.62, h * 0.22
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=P["coral"], width=5)
+    d.ellipse([cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55],
+              outline=P["coral"], width=3)
+    # BIG boat, right
+    d.polygon([(x + w * 0.38, y + h * 0.40), (x + w * 0.92, y + h * 0.50),
+               (x + w * 0.86, y + h * 0.70), (x + w * 0.44, y + h * 0.60)],
+              fill=P["ink_dark"])
+    d.line([x + w * 0.65, y + h * 0.44, x + w * 0.65, y + h * 0.10],
+           fill=P["ink_dark"], width=3)
+    d.polygon([(x + w * 0.65, y + h * 0.12), (x + w * 0.88, y + h * 0.42),
+               (x + w * 0.65, y + h * 0.42)], fill=P["card"])
 
 
 def art_syria(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    disc(d, x + w * 0.85, y + h * 0.26, h * 0.20, P["gold"])
-    # dunes
-    d.polygon([(x, y + h), (x + w * 0.25, y + h * 0.60), (x + w * 0.60, y + h)],
-              fill=P["ink"])
-    d.polygon([(x + w * 0.45, y + h), (x + w * 0.70, y + h * 0.55),
+    disc(d, x + w * 0.88, y + h * 0.22, h * 0.16, P["gold"])
+    # dunes filling the bottom 60%, full width
+    d.polygon([(x, y + h), (x, y + h * 0.58), (x + w * 0.30, y + h * 0.42),
+               (x + w * 0.65, y + h * 0.66), (x + w, y + h * 0.50),
                (x + w, y + h)], fill=P["ink"])
-    # watchtower
-    d.rectangle([x + w * 0.12, y + h * 0.42, x + w * 0.20, y + h * 0.90],
+    d.polygon([(x, y + h), (x + w * 0.45, y + h * 0.72),
+               (x + w, y + h * 0.62), (x + w, y + h)], fill=P["ink_dark"])
+    # BIG watchtower, left
+    d.rectangle([x + w * 0.08, y + h * 0.30, x + w * 0.22, y + h * 0.96],
                 fill=P["ink"])
-    d.rectangle([x + w * 0.08, y + h * 0.34, x + w * 0.24, y + h * 0.44],
+    d.rectangle([x + w * 0.04, y + h * 0.18, x + w * 0.26, y + h * 0.32],
                 fill=P["ink"])
-    # small drone overhead
-    dx, dy = x + w * 0.62, y + h * 0.30
-    d.line([dx - 8, dy, dx + 8, dy], fill=P["coral"], width=3)
-    d.line([dx, dy - 4, dx, dy + 4], fill=P["coral"], width=3)
-    disc(d, dx, dy, 3, P["ink_dark"])
+    d.rectangle([x + w * 0.10, y + h * 0.22, x + w * 0.20, y + h * 0.28],
+                fill=P["card"])
+    # BIG drone overhead, right
+    dx, dy = x + w * 0.68, y + h * 0.24
+    d.line([dx - 12, dy, dx + 12, dy], fill=P["coral"], width=4)
+    d.line([dx, dy - 6, dx, dy + 6], fill=P["coral"], width=4)
+    disc(d, dx, dy, 4, P["ink_dark"])
+    for ox in (-12, 12):
+        disc(d, dx + ox, dy, 3, P["gold"])
 
 
 def art_madagascar(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    # island silhouette
-    d.polygon([(x + w * 0.15, y + h * 0.25), (x + w * 0.30, y + h * 0.20),
-               (x + w * 0.42, y + h * 0.45), (x + w * 0.38, y + h * 0.85),
-               (x + w * 0.22, y + h * 0.80), (x + w * 0.12, y + h * 0.50)],
+    # island silhouette, left
+    d.polygon([(x + w * 0.06, y + h * 0.22), (x + w * 0.20, y + h * 0.16),
+               (x + w * 0.30, y + h * 0.42), (x + w * 0.26, y + h * 0.88),
+               (x + w * 0.12, y + h * 0.82), (x + w * 0.04, y + h * 0.50)],
               fill=P["ink"])
-    # warrant document with seal
-    d.rectangle([x + w * 0.55, y + h * 0.22, x + w * 0.92, y + h * 0.82],
+    # BIG warrant document with seal, right
+    d.rectangle([x + w * 0.38, y + h * 0.08, x + w * 0.96, y + h * 0.94],
                 fill=P["card"], outline=P["ink"], width=2)
-    for i in range(3):
-        d.line([x + w * 0.60, y + h * (0.32 + i * 0.12),
-                x + w * 0.87, y + h * (0.32 + i * 0.12)], fill=P["ink"],
+    for i in range(4):
+        d.line([x + w * 0.44, y + h * (0.20 + i * 0.12),
+                x + w * 0.90, y + h * (0.20 + i * 0.12)], fill=P["ink"],
                width=2)
-    disc(d, x + w * 0.735, y + h * 0.70, 5, P["coral"])
+    d.line([x + w * 0.44, y + h * 0.70, x + w * 0.68, y + h * 0.70],
+           fill=P["coral"], width=2)
+    disc(d, x + w * 0.80, y + h * 0.78, 6, P["coral"])
 
 
 def art_yoon(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    # courthouse steps + slim columns behind a big gavel
-    d.rectangle([x + w * 0.06, y + h * 0.82, x + w * 0.94, y + h * 0.90],
+    # BIG courthouse: pediment + columns + steps
+    d.rectangle([x + w * 0.04, y + h * 0.16, x + w * 0.68, y + h * 0.26],
                 fill=P["ink"])
-    for cx in (0.12, 0.30, 0.48, 0.66):
-        d.rectangle([x + w * cx, y + h * 0.30, x + w * cx + w * 0.05,
-                     y + h * 0.82], fill=P["ink"])
-    d.rectangle([x + w * 0.08, y + h * 0.24, x + w * 0.80, y + h * 0.30],
+    d.polygon([(x + w * 0.04, y + h * 0.16), (x + w * 0.36, y + h * 0.04),
+               (x + w * 0.68, y + h * 0.16)], fill=P["ink"])
+    for cx in (0.08, 0.25, 0.42, 0.59):
+        d.rectangle([x + w * cx, y + h * 0.28, x + w * cx + w * 0.05,
+                     y + h * 0.86], fill=P["ink"])
+    d.rectangle([x + w * 0.02, y + h * 0.86, x + w * 0.70, y + h * 0.94],
                 fill=P["ink"])
-    # gavel striking its block, foreground right
-    d.rectangle([x + w * 0.80, y + h * 0.52, x + w * 0.98, y + h * 0.60],
+    # BIG gavel striking its block, foreground right
+    d.rectangle([x + w * 0.76, y + h * 0.44, x + w * 0.98, y + h * 0.56],
                 fill=P["coral"])
-    d.line([x + w * 0.89, y + h * 0.60, x + w * 0.82, y + h * 0.84],
-           fill=P["coral"], width=3)
-    d.rectangle([x + w * 0.76, y + h * 0.84, x + w * 0.96, y + h * 0.90],
+    d.line([x + w * 0.87, y + h * 0.56, x + w * 0.80, y + h * 0.86],
+           fill=P["coral"], width=4)
+    d.rectangle([x + w * 0.74, y + h * 0.86, x + w * 0.96, y + h * 0.94],
                 fill=P["ink_dark"])
 
 
 def art_canada(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    disc(d, x + w * 0.84, y + h * 0.26, h * 0.18, P["gold"])
-    # skyline
-    d.rectangle([x + w * 0.08, y + h * 0.70, x + w * 0.92, y + h], fill=P["ink"])
-    d.rectangle([x + w * 0.60, y + h * 0.45, x + w * 0.66, y + h * 0.70],
+    disc(d, x + w * 0.88, y + h * 0.20, h * 0.14, P["gold"])
+    # skyline with a clock tower (Peace Tower), varied heights
+    d.rectangle([x + w * 0.02, y + h * 0.72, x + w * 0.98, y + h], fill=P["ink"])
+    for bx0, top, bw in ((0.02, 0.55, 0.14), (0.20, 0.42, 0.14),
+                         (0.66, 0.48, 0.14), (0.82, 0.58, 0.16)):
+        d.rectangle([x + w * bx0, y + h * top, x + w * (bx0 + bw), y + h * 0.72],
+                    fill=P["ink"])
+    # clock tower: shaft + pointed top + clock face
+    d.rectangle([x + w * 0.40, y + h * 0.18, x + w * 0.50, y + h * 0.72],
                 fill=P["ink"])
-    # maple leaf, stylised
-    cx, cy, s = x + w * 0.38, y + h * 0.42, h * 0.30
+    d.polygon([(x + w * 0.40, y + h * 0.18), (x + w * 0.45, y + h * 0.04),
+               (x + w * 0.50, y + h * 0.18)], fill=P["ink"])
+    disc(d, x + w * 0.45, y + h * 0.30, h * 0.09, P["card"])
+    # BIG maple leaf, foreground left
+    cx, cy, s = x + w * 0.24, y + h * 0.42, h * 0.42
     leaf = [(cx, cy - s), (cx + s * 0.28, cy - s * 0.55),
             (cx + s * 0.22, cy - s * 0.18), (cx + s * 0.62, cy - s * 0.42),
             (cx + s * 0.42, cy + s * 0.05), (cx + s * 0.72, cy + s * 0.22),
@@ -762,29 +946,31 @@ def art_canada(d, x, y, w, h, P):
 
 def art_woolworths(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
-    # three server racks
+    # three BIG server racks, full height
     for i in range(3):
-        rx = x + w * (0.10 + i * 0.24)
-        d.rectangle([rx, y + h * 0.18, rx + w * 0.18, y + h * 0.88],
+        rx = x + w * (0.08 + i * 0.26)
+        d.rectangle([rx, y + h * 0.10, rx + w * 0.20, y + h * 0.94],
                     fill=P["ink"])
-        for j in range(3):
-            disc(d, rx + w * 0.05, y + h * (0.30 + j * 0.24), 2, P["card"])
-            d.rectangle([rx + w * 0.09, y + h * (0.28 + j * 0.24),
-                         rx + w * 0.15, y + h * (0.32 + j * 0.24)],
+        for j in range(4):
+            disc(d, rx + w * 0.05, y + h * (0.22 + j * 0.20), 2, P["card"])
+            d.rectangle([rx + w * 0.09, y + h * (0.20 + j * 0.20),
+                         rx + w * 0.16, y + h * (0.24 + j * 0.20)],
                         fill=P["gold"])
-    # coral crack across the racks
-    d.line([(x + w * 0.30, y + h * 0.10), (x + w * 0.42, y + h * 0.45),
-            (x + w * 0.34, y + h * 0.48), (x + w * 0.52, y + h * 0.85)],
-           fill=P["coral"], width=3, joint="curve")
+    # thick coral crack across the racks
+    d.line([(x + w * 0.28, y + h * 0.04), (x + w * 0.42, y + h * 0.40),
+            (x + w * 0.32, y + h * 0.44), (x + w * 0.54, y + h * 0.88)],
+           fill=P["coral"], width=4, joint="curve")
 
 
-ART = {"kyiv": art_kyiv, "rbi": art_rbi, "hormuz": art_hormuz,
-       "payrolls": art_payrolls, "kim": art_kim, "sara": art_sara,
-       "sydney": art_sydney, "chip": art_chip, "kospi": art_kospi,
-       "chess": art_chess, "bitcoin": art_bitcoin, "bolton": art_bolton,
-       "space": art_space, "italy": art_italy, "saudi": art_saudi,
-       "papua": art_papua, "papua_b": art_papua_b, "tunisia": art_tunisia,
-       "syria": art_syria, "madagascar": art_madagascar, "yoon": art_yoon,
+ART = {"kyiv": art_kyiv, "kyiv_alt": art_kyiv_alt, "rbi": art_rbi,
+       "hormuz": art_hormuz, "payrolls": art_payrolls, "kim": art_kim,
+       "sara": art_sara, "sydney": art_sydney, "sf": art_sf,
+       "kospi": art_kospi, "chess": art_chess, "bitcoin": art_bitcoin,
+       "bolton": art_bolton, "space": art_space, "italy": art_italy,
+       "saudi": art_saudi, "papua": art_papua, "papua_b": art_papua_b,
+       "papua_alt": art_papua_alt, "tunisia": art_tunisia,
+       "tunisia_alt": art_tunisia_alt, "syria": art_syria,
+       "madagascar": art_madagascar, "yoon": art_yoon,
        "canada": art_canada, "woolworths": art_woolworths}
 
 # ---------------------------------------------------------------- layout
@@ -793,13 +979,16 @@ WARNINGS = []
 TOTAL = len(SCENES) + len(BRIEFS)
 
 # Scene grid: row 1 is the lead row (Kyiv wide + 2), rows 2-4 are four cards.
+# Fix grind: lead art 62->76px, normal art 34->44px; cards grew to fit
+# (lead 172->188, normal 130->138) by trimming masthead/stats/timeline
+# and the bottom section (map 438->384 wide, ALSO 550->604 wide).
 GRID = [
-    (150, 172, [(0, 500), (1, 240), (2, 240)]),
-    (330, 130, [(3, 243), (4, 243), (5, 243), (6, 243)]),
-    (468, 130, [(7, 243), (8, 243), (9, 243), (10, 243)]),
-    (606, 130, [(11, 243), (12, 243), (13, 243), (14, 243)]),
+    (140, 188, [(0, 500), (1, 240), (2, 240)]),
+    (334, 138, [(3, 243), (4, 243), (5, 243), (6, 243)]),
+    (478, 138, [(7, 243), (8, 243), (9, 243), (10, 243)]),
+    (622, 138, [(11, 243), (12, 243), (13, 243), (14, 243)]),
 ]
-BOTTOM_Y, BOTTOM_H = 744, 214
+BOTTOM_Y, BOTTOM_H = 766, 196
 FOOT_Y = 962
 
 # Pin discs nudged off their true spot (leader line drawn); the rest sit
@@ -811,18 +1000,18 @@ PIN_NUDGE = {4: (-9, 7), 5: (-8, -7), 6: (-8, 8), 7: (9, -7),
 
 
 def paint_masthead(d, P):
-    d.rectangle([0, 0, PAGE_W, 58], fill=P["ink"])
-    d.text((MARGIN, 8), "THE WORLD IN ONE DAY", font=font("serif_b", 30),
+    d.rectangle([0, 0, PAGE_W, 54], fill=P["ink"])
+    d.text((MARGIN, 6), "THE WORLD IN ONE DAY", font=font("serif_b", 28),
            fill=(255, 251, 242))
-    d.text((MARGIN, 42), "%d STORIES · 6 CONTINENTS · TIMES UTC" % TOTAL,
+    d.text((MARGIN, 40), "%d STORIES · 6 CONTINENTS · TIMES UTC" % TOTAL,
            font=font("sans_b", 10), fill=P["gold"])
     date = "FRIDAY 4 DECEMBER 2026"
-    d.text((PAGE_W - MARGIN, 15), date, font=font("serif_b", 23),
+    d.text((PAGE_W - MARGIN, 13), date, font=font("serif_b", 22),
            fill=(255, 251, 242), anchor="ra")
 
 
 def paint_stats(d, P):
-    y0, y1 = 64, 116
+    y0, y1 = 60, 110
     d.rectangle([MARGIN, y0, PAGE_W - MARGIN, y1], fill=P["card"],
                 outline=P["ink"], width=1)
     cw = CW / 6.0
@@ -830,7 +1019,7 @@ def paint_stats(d, P):
         cx = MARGIN + cw * i
         if i:
             d.line([cx, y0 + 8, cx, y1 - 8], fill=P["tint"], width=1)
-        fnum = font("serif_b", 26)
+        fnum = font("serif_b", 24)
         nw = d.textlength(num, font=fnum)
         fref = font("sans_b", 10)
         rw = d.textlength(str(ref), font=fref)
@@ -839,12 +1028,12 @@ def paint_stats(d, P):
         d.text((tx + nw + 2, y0 + 8), str(ref), font=fref, fill=P["coral"])
         flab = font("sans_b", 8)
         lw = d.textlength(label, font=flab)
-        d.text((cx + (cw - lw) / 2, y0 + 36), label, font=flab,
+        d.text((cx + (cw - lw) / 2, y0 + 34), label, font=flab,
                fill=P["ink_dark"])
 
 
 def paint_timeline(d, P):
-    y0, y1 = 122, 142
+    y0, y1 = 116, 134
     d.rectangle([0, y0, PAGE_W, y1], fill=P["ink_dark"])
     parts = ["FRIDAY IN UTC"]
     for tag, what in TIMELINE:
@@ -852,7 +1041,7 @@ def paint_timeline(d, P):
     text = "  ·  ".join(parts)
     f = font("sans_b", 10)
     tw = d.textlength(text, font=f)
-    d.text(((PAGE_W - tw) / 2, y0 + 4), text, font=f, fill=(255, 251, 242))
+    d.text(((PAGE_W - tw) / 2, y0 + 3), text, font=f, fill=(255, 251, 242))
 
 
 def paint_scene_card(d, s, x, y, w, h, P, geom, artmap):
@@ -909,7 +1098,7 @@ def paint_scenes(d, P, geom, artmap):
 
 
 def paint_map(d, P):
-    x0, y0, w, h = MARGIN, BOTTOM_Y, 438, BOTTOM_H
+    x0, y0, w, h = MARGIN, BOTTOM_Y, 384, BOTTOM_H
     d.rectangle([x0, y0, x0 + w, y0 + h], fill=P["card"], outline=P["ink"],
                 width=1)
     d.text((x0 + 8, y0 + 5), "WHERE IT HAPPENED", font=font("sans_b", 12),
@@ -957,7 +1146,7 @@ def paint_map(d, P):
 
 
 def paint_also(d, P):
-    x0, y0, w, h = 460, BOTTOM_Y, PAGE_W - MARGIN - 460, BOTTOM_H
+    x0, y0, w, h = 406, BOTTOM_Y, PAGE_W - MARGIN - 406, BOTTOM_H
     d.rectangle([x0, y0, x0 + w, y0 + h], fill=P["card"], outline=P["ink"],
                 width=1)
     d.text((x0 + 8, y0 + 5), "ALSO ON FRIDAY", font=font("sans_b", 12),
@@ -997,10 +1186,10 @@ def paint_also(d, P):
 def paint_footer(d, P):
     d.rectangle([MARGIN, FOOT_Y, PAGE_W - MARGIN, FOOT_Y + 27],
                 fill=P["datecheck"])
-    f = font("sans", 10)
+    f = font("sans", 11)
     lines = fit_lines(d, DATE_CHECK, f, CW - 16, 2)
     for i, line in enumerate(lines):
-        d.text((MARGIN + 8, FOOT_Y + 3 + i * 12), line, font=f,
+        d.text((MARGIN + 8, FOOT_Y + 3 + i * 13), line, font=f,
                fill=P["ink_dark"])
     ly = FOOT_Y + 32
     parts = []
@@ -1031,6 +1220,10 @@ def build_page(style):
     artmap = dict(ART)
     if style == "D":
         artmap["papua"] = art_papua_b
+    if style == "E":
+        artmap["kyiv"] = art_kyiv_alt
+        artmap["papua"] = art_papua_alt
+        artmap["tunisia"] = art_tunisia_alt
     im = Image.new("RGB", (PAGE_W, PAGE_H), P["paper"])
     d = ImageDraw.Draw(im)
     paint_masthead(d, P)
