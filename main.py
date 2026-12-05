@@ -12,8 +12,11 @@ output is a single deterministic PNG. Run it twice and the bytes match.
 
     python3 main.py [--style A|B|C|D|E|F|G|H] [--out PATH]
 
-Default style is H (fix-grind #2 winner). Style A still reproduces
-the pre-fix-#2 entry byte for byte (regression check).
+Default style is J (fix-grind #3 winner). Style A no longer
+reproduces the pre-fix-#2 entry byte for byte: fix grind #3 corrected
+the lead rule for ALL styles (the whole lead row is lead, not just
+scene #1), so A now renders the old geometry under the corrected
+rule. Run it twice and the bytes match.
 
 Style A (default) is the risograph broadsheet: deep teal ink, coral
 accent, gold rule, warm cream paper. Style B is a navy broadsheet.
@@ -26,7 +29,16 @@ row 224px) and a shorter map so the city key fits vertically.
 Style G is A with a moderately taller lead art band (100px, lead
 row 212px) and the same map-key fix; both F and G enlarge the
 Syria drone. Style H is F plus a frieze strip below the deck on
-lead cards (an echo of the bottom of the scene art).
+lead cards (an echo of the bottom of the scene art) — REMOVED in
+fix grind #3 (see below); H now renders exactly like F.
+Styles I/J/K are the fix-grind #3 family: the whole lead ROW uses
+lead geometry (art 124px, 22pt heads, 11pt decks), so scenes #2/#3
+fill their cards; the frieze is gone; the Kyiv flag is planted on
+the cathedral roof; the text block sits LOWER (text_off 8px, a clear
+gap between the scene band and the kicker) so the scene gets the
+full band height. I is the structural fix. J is I with bigger
+Papua/Tunisia subjects. K is I with the alternate lead compositions
+(village street / boat right).
 
 Rebuilt from the LOCKED final list
 (impact-order-41-4des-final-locked.md, 41 items, impact order v3):
@@ -47,6 +59,21 @@ scenes #2 Papua and #3 Tunisia fill their cards (styles F/G:
 art_lead 100/112px, taller lead row, top sections trimmed to pay for
 it); Syria drone enlarged (styles F/G only); SESSION.md item 8
 corrected (candidates/ in repo since 4d34f5f2).
+
+Fix grind #3 (direct owner order, 5 Dec 2026, "perbaiki dulu"):
+the fix-#2 frieze did NOT close the gap on cards #2/#3 — measured
+107px of dead space below their decks (the frieze only ever applied
+to card #1, where it read as a pasted dark slab; the owner rejected
+it). Root cause: `lead` was true only for scene #1, so #2/#3 drew
+44px art + 15pt heads in a 224px row. Fix: the whole lead ROW is
+lead (styles I/J/K); the frieze strip is deleted entirely; the Kyiv
+flag is planted on the cathedral roof instead of floating in the
+sky; scenes are enlarged to fit their cards (no decorative band
+may fill a gap). Owner clarification (17:58 WIB): the text block
+sat too high and cut the scene — so the lead band grows to 124px,
+the row to 242px, and the text sits lower (text_off 8px, a clear
+gap between the scene band and the kicker). Map-key fix and Syria
+drone kept.
 """
 import argparse
 import math
@@ -111,6 +138,25 @@ STYLES = {
         sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
         datecheck=(238, 222, 178),
     ),
+    # I/J/K share A's palette (fix-grind #3 family, see GEOM).
+    "I": dict(
+        paper=(246, 238, 221), card=(255, 251, 242), ink=(14, 74, 74),
+        ink_dark=(18, 48, 46), coral=(228, 87, 46), gold=(217, 164, 65),
+        sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
+        datecheck=(238, 222, 178),
+    ),
+    "J": dict(
+        paper=(246, 238, 221), card=(255, 251, 242), ink=(14, 74, 74),
+        ink_dark=(18, 48, 46), coral=(228, 87, 46), gold=(217, 164, 65),
+        sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
+        datecheck=(238, 222, 178),
+    ),
+    "K": dict(
+        paper=(246, 238, 221), card=(255, 251, 242), ink=(14, 74, 74),
+        ink_dark=(18, 48, 46), coral=(228, 87, 46), gold=(217, 164, 65),
+        sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
+        datecheck=(238, 222, 178),
+    ),
 }
 # C differs from A only in card geometry (bigger type, one-line decks).
 # D is A with the alternate Papua composition (tents + mountains).
@@ -134,8 +180,30 @@ GEOM = {
               deck_lead=11, deck_norm=10, deck_lines=2),
     # H: F geometry + a frieze strip below the deck on lead cards
     # (echoes the bottom of the scene art; see paint_scene_card).
+    # Fix grind #3 DELETED the frieze entirely (it read as a pasted
+    # dark slab on card #1 and never applied to #2/#3), so H now
+    # renders exactly like F. The frieze=True key is gone.
     "H": dict(art_lead=112, art_norm=44, head_lead=21, head_norm=15,
-              deck_lead=11, deck_norm=10, deck_lines=2, frieze=True),
+              deck_lead=11, deck_norm=10, deck_lines=2),
+    # Fix grind #3: the whole lead ROW is lead — art_lead/head_lead/
+    # deck_lead apply to cards #1, #2 and #3 (see paint_scene_card).
+    # head_lead is 22pt (not 21): at 21pt the Papua headline fit on
+    # ONE line and left a 30px gap below the deck; at 22pt it wraps
+    # to two lines and the gap closes to 2px (Tunisia likewise).
+    # Kyiv stays one line (gap 29px — breathing room, as before).
+    # Owner clarification (17:58 WIB): the text block sat too high
+    # and cut the scene — art_lead grows to 124px, the lead row to
+    # 242px, and text_off is 8px so a clear gap sits between the
+    # scene band and the kicker (was 4px — invisible at thumbnail).
+    # I: structural fix, art 124px. J: I + bigger Papua/Tunisia
+    # subjects (see art_papua_big / art_tunisia_big). K: I + the
+    # alternate lead compositions (village street / boat right).
+    "I": dict(art_lead=124, art_norm=44, head_lead=22, head_norm=15,
+              deck_lead=11, deck_norm=10, deck_lines=2, text_off=8),
+    "J": dict(art_lead=124, art_norm=44, head_lead=22, head_norm=15,
+              deck_lead=11, deck_norm=10, deck_lines=2, text_off=8),
+    "K": dict(art_lead=124, art_norm=44, head_lead=22, head_norm=15,
+              deck_lead=11, deck_norm=10, deck_lines=2, text_off=8),
 }
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -472,6 +540,41 @@ def art_kyiv_alt(d, x, y, w, h, P):
     d.rectangle([fx0, y + h * 0.12, fx1, y + h * 0.23], fill=UKR_BLUE)
     d.rectangle([fx0, y + h * 0.23, fx1, y + h * 0.34], fill=P["gold"])
     d.rectangle([fx0, y + h * 0.12, fx1, y + h * 0.34], outline=P["ink_dark"])
+
+
+def art_kyiv_fix(d, x, y, w, h, P):
+    # Fix grind #3: same cathedral as art_kyiv, but the Ukrainian flag
+    # is PLANTED on the basilica roof instead of floating in the sky
+    # on a pole with no base (it read like a sticker). The pole stands
+    # on the roofline at 0.78w; the flag flies right from it.
+    _sky(d, x, y, w, h, P)
+    # bell tower, left
+    d.rectangle([x + w * 0.03, y + h * 0.25, x + w * 0.09, y + h], fill=P["ink"])
+    disc(d, x + w * 0.06, y + h * 0.25, h * 0.08, P["ink"])
+    d.rectangle([x + w * 0.06 - 1, y + h * 0.10, x + w * 0.06 + 1,
+                 y + h * 0.25], fill=P["ink"])
+    disc(d, x + w * 0.06, y + h * 0.10, 2, P["gold"])
+    # cathedral: long basilica + four onion domes, ink silhouette
+    d.rectangle([x + w * 0.10, y + h * 0.52, x + w * 0.82, y + h], fill=P["ink"])
+    for cx, r in ((0.22, 0.11), (0.40, 0.14), (0.58, 0.12), (0.72, 0.09)):
+        disc(d, x + w * cx, y + h * 0.52, h * r, P["ink"])
+        d.rectangle([x + w * cx - 1, y + h * 0.28, x + w * cx + 1, y + h * 0.52],
+                    fill=P["ink"])
+        disc(d, x + w * cx, y + h * 0.28, 2, P["gold"])
+    # arched windows on the basilica
+    for cx in (0.17, 0.31, 0.49, 0.65, 0.77):
+        d.rectangle([x + w * cx, y + h * 0.66, x + w * cx + w * 0.03,
+                     y + h * 0.86], fill=P["card"])
+    # Ukrainian flag, blue over yellow, on a pole PLANTED on the
+    # basilica roof at 0.78w (roofline y + h*0.52) — part of the
+    # skyline, not floating in the sky.
+    px = x + w * 0.78
+    d.rectangle([px, y + h * 0.16, px + 2, y + h * 0.52], fill=P["ink_dark"])
+    disc(d, px + 1, y + h * 0.16, 2, P["gold"])
+    fx0, fx1 = px + 2, x + w * 0.90
+    d.rectangle([fx0, y + h * 0.18, fx1, y + h * 0.29], fill=UKR_BLUE)
+    d.rectangle([fx0, y + h * 0.29, fx1, y + h * 0.40], fill=P["gold"])
+    d.rectangle([fx0, y + h * 0.18, fx1, y + h * 0.40], outline=P["ink_dark"])
 
 
 def art_rbi(d, x, y, w, h, P):
@@ -896,6 +999,66 @@ def art_tunisia_alt(d, x, y, w, h, P):
                (x + w * 0.65, y + h * 0.42)], fill=P["card"])
 
 
+def art_papua_big(d, x, y, w, h, P):
+    # Fix grind #3, style J: same village as art_papua, subjects drawn
+    # BIGGER — wider, taller houses and bigger figures, filling the
+    # 112px lead box edge to edge.
+    _sky(d, x, y, w, h, P)
+    disc(d, x + w * 0.12, y + h * 0.16, h * 0.16, P["gold"])
+    # highland hills as a full-width band, ink silhouette
+    d.polygon([(x, y + h), (x, y + h * 0.58), (x + w * 0.30, y + h * 0.42),
+               (x + w * 0.60, y + h * 0.64), (x + w, y + h * 0.48),
+               (x + w, y + h)], fill=P["ink"])
+    # BIG houses in a row: white walls, coral roofs, ink doors
+    for cx in (0.14, 0.42, 0.70):
+        hx = x + w * cx
+        d.rectangle([hx, y + h * 0.50, hx + w * 0.24, y + h * 0.94],
+                    fill=P["card"])
+        d.polygon([(hx - 4, y + h * 0.50), (hx + w * 0.12, y + h * 0.30),
+                   (hx + w * 0.24 + 4, y + h * 0.50)], fill=P["coral"])
+        d.rectangle([hx + w * 0.10, y + h * 0.70, hx + w * 0.14,
+                     y + h * 0.94], fill=P["ink_dark"])
+    # walking figures (displaced people, simple silhouettes, not graphic)
+    for fx in (0.05, 0.40, 0.68, 0.96):
+        px = x + w * fx
+        disc(d, px, y + h * 0.66, 5, P["ink_dark"])
+        d.line([px, y + h * 0.71, px, y + h * 0.94], fill=P["ink_dark"],
+               width=3)
+        d.line([px, y + h * 0.94, px - 5, y + h], fill=P["ink_dark"], width=2)
+        d.line([px, y + h * 0.94, px + 5, y + h], fill=P["ink_dark"], width=2)
+
+
+def art_tunisia_big(d, x, y, w, h, P):
+    # Fix grind #3, style J: same sea as art_tunisia, boat and
+    # lifebuoy drawn BIGGER, filling the 112px lead box.
+    d.rectangle([x, y, x + w, y + h], fill=P["sea"])
+    # waves across the whole box
+    for wy in (0.30, 0.55, 0.80):
+        d.arc([x + w * 0.05, y + h * wy, x + w * 0.45, y + h * (wy + 0.28)],
+              180, 360, fill=P["card"], width=3)
+        d.arc([x + w * 0.55, y + h * wy, x + w * 0.95, y + h * (wy + 0.28)],
+              180, 360, fill=P["card"], width=3)
+    # BIG tilted boat, hull + mast + sail, spanning the box
+    d.polygon([(x + w * 0.06, y + h * 0.38), (x + w * 0.72, y + h * 0.50),
+               (x + w * 0.66, y + h * 0.72), (x + w * 0.12, y + h * 0.60)],
+              fill=P["ink_dark"])
+    d.rectangle([x + w * 0.14, y + h * 0.42, x + w * 0.56, y + h * 0.54],
+                fill=P["ink_dark"])
+    d.line([x + w * 0.34, y + h * 0.44, x + w * 0.34, y + h * 0.08],
+           fill=P["ink_dark"], width=3)
+    d.polygon([(x + w * 0.34, y + h * 0.10), (x + w * 0.64, y + h * 0.42),
+               (x + w * 0.34, y + h * 0.42)], fill=P["card"])
+    # BIG lifebuoy, right (a ring, not a flag — leave as is, item 11)
+    cx, cy, r = x + w * 0.84, y + h * 0.30, h * 0.27
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=P["coral"], width=6)
+    d.ellipse([cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55],
+              outline=P["coral"], width=4)
+    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        d.rectangle([cx + sx * r * 0.78 - 4, cy + sy * r * 0.78 - 4,
+                     cx + sx * r * 0.78 + 4, cy + sy * r * 0.78 + 4],
+                    fill=P["card"])
+
+
 def art_syria(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
     disc(d, x + w * 0.88, y + h * 0.22, h * 0.16, P["gold"])
@@ -1112,6 +1275,34 @@ LAYOUT = {
                     (636, 138, [(11, 243), (12, 243), (13, 243),
                                 (14, 243)])],
               bottom=(778, 188), foot=966, map_mh=118, key_off=5),
+    # I/J/K use the fix-#3 layout (owner clarification 17:58 WIB):
+    # masthead 48, stat 44, timeline 14, lead row 242px tall (art
+    # 124px + a clear gap to the kicker), normal rows 138, bottom
+    # 182 (map 112px — the key rows keep their clearance). Paid for
+    # by trimming the top sections and the gaps, NOT the ALSO panel
+    # or the map key: mast 50→48, stat 46→44, time 16→14, gaps 4→3,
+    # bottom 188→182.
+    "I": dict(mast_h=48, stat=(51, 95), time=(98, 112),
+              grid=[(115, 242, [(0, 500), (1, 240), (2, 240)]),
+                    (360, 138, [(3, 243), (4, 243), (5, 243), (6, 243)]),
+                    (501, 138, [(7, 243), (8, 243), (9, 243), (10, 243)]),
+                    (642, 138, [(11, 243), (12, 243), (13, 243),
+                                (14, 243)])],
+              bottom=(784, 182), foot=966, map_mh=112, key_off=5),
+    "J": dict(mast_h=48, stat=(51, 95), time=(98, 112),
+              grid=[(115, 242, [(0, 500), (1, 240), (2, 240)]),
+                    (360, 138, [(3, 243), (4, 243), (5, 243), (6, 243)]),
+                    (501, 138, [(7, 243), (8, 243), (9, 243), (10, 243)]),
+                    (642, 138, [(11, 243), (12, 243), (13, 243),
+                                (14, 243)])],
+              bottom=(784, 182), foot=966, map_mh=112, key_off=5),
+    "K": dict(mast_h=48, stat=(51, 95), time=(98, 112),
+              grid=[(115, 242, [(0, 500), (1, 240), (2, 240)]),
+                    (360, 138, [(3, 243), (4, 243), (5, 243), (6, 243)]),
+                    (501, 138, [(7, 243), (8, 243), (9, 243), (10, 243)]),
+                    (642, 138, [(11, 243), (12, 243), (13, 243),
+                                (14, 243)])],
+              bottom=(784, 182), foot=966, map_mh=112, key_off=5),
 }
 
 # Pin discs nudged off their true spot (leader line drawn); the rest sit
@@ -1168,8 +1359,11 @@ def paint_timeline(d, P, L):
     d.text(((PAGE_W - tw) / 2, y0 + 3), text, font=f, fill=(255, 251, 242))
 
 
-def paint_scene_card(d, s, x, y, w, h, P, geom, artmap):
-    lead = (s["num"] == 1)
+def paint_scene_card(d, s, x, y, w, h, P, geom, artmap, lead_row=False):
+    # Fix grind #3: lead means "in the lead ROW" (cards #1, #2, #3),
+    # not "scene #1". Before, #2/#3 drew 44px art + 15pt heads in a
+    # 224px row and left a 107px dead gap below the deck.
+    lead = lead_row
     d.rectangle([x, y, x + w, y + h], fill=P["card"], outline=P["ink"],
                 width=1)
     art_h = geom["art_lead"] if lead else geom["art_norm"]
@@ -1180,7 +1374,13 @@ def paint_scene_card(d, s, x, y, w, h, P, geom, artmap):
     nf = font("sans_b", 11 if s["num"] < 10 else 10)
     d.text((bx + 11, by + 11), str(s["num"]), font=nf,
            fill=(255, 255, 255), anchor="mm")
-    cur = y + art_h + 5
+    # Fix grind #3 (owner clarification): the text block sits lower —
+    # text_off is the clear gap between the scene band and the kicker
+    # (8px on lead rows, so the text never touches or cuts the scene).
+    # Normal rows keep the old 5px offset — their cards are already
+    # full (worst content 122px in a 138px row).
+    off = geom.get("text_off", 5) if lead else 5
+    cur = y + art_h + off
     fk = font("sans_b", 8)
     d.text((x + 8, cur), s["kicker"], font=fk, fill=P["ink"])
     cur += 11
@@ -1204,19 +1404,10 @@ def paint_scene_card(d, s, x, y, w, h, P, geom, artmap):
         cur += 13
     # source + chip pinned to the card bottom
     sy = y + h - 14
-    # Fix grind #2, styles with frieze (H): second art element below
-    # the deck — a strip echoing the bottom of the scene art, filling
-    # the gap above the source line. Only when there is room (>= 18px);
-    # Tunisia's card is already full (4px gap), so it gets no strip.
-    if lead and geom.get("frieze"):
-        rem = sy - cur - 4
-        if rem >= 18:
-            strip = Image.new("RGB", (w - 2, art_h), P["paper"])
-            td = ImageDraw.Draw(strip)
-            artmap[s["art"]](td, 0, 0, w - 2, art_h, P)
-            d._image.paste(strip.crop((0, art_h - rem, w - 2, art_h)),
-                           (x + 1, cur + 2))
-            cur += rem + 2
+    # Fix grind #3: the frieze strip is DELETED — it read as a pasted
+    # dark slab on card #1 and never closed the gap on #2/#3. Gaps
+    # are closed by the scene art itself (lead-row geometry above),
+    # never by a decorative band.
     d.text((x + 8, sy), s["src"], font=font("sans_b", 8), fill=P["ink"])
     fchip = font("sans_b", 8)
     cw = int(d.textlength(s["chip"], font=fchip)) + 10
@@ -1226,11 +1417,11 @@ def paint_scene_card(d, s, x, y, w, h, P, geom, artmap):
 
 
 def paint_scenes(d, P, geom, artmap, L):
-    for row_y, row_h, cards in L["grid"]:
+    for ri, (row_y, row_h, cards) in enumerate(L["grid"]):
         x = MARGIN
         for idx, w in cards:
             paint_scene_card(d, SCENES[idx], x, row_y, w, row_h, P, geom,
-                             artmap)
+                             artmap, lead_row=(ri == 0))
             x += w + GUT
 
 
@@ -1366,8 +1557,18 @@ def build_page(style):
         artmap["kyiv"] = art_kyiv_alt
         artmap["papua"] = art_papua_alt
         artmap["tunisia"] = art_tunisia_alt
-    if style in ("F", "G", "H"):
+    if style in ("F", "G", "H", "I", "J", "K"):
         artmap["syria"] = art_syria_big
+    if style in ("I", "J", "K"):
+        # Fix grind #3: flag planted on the cathedral roof (not
+        # floating in the sky).
+        artmap["kyiv"] = art_kyiv_fix
+    if style == "J":
+        artmap["papua"] = art_papua_big
+        artmap["tunisia"] = art_tunisia_big
+    if style == "K":
+        artmap["papua"] = art_papua_alt
+        artmap["tunisia"] = art_tunisia_alt
     im = Image.new("RGB", (PAGE_W, PAGE_H), P["paper"])
     d = ImageDraw.Draw(im)
     paint_masthead(d, P, L)
@@ -1382,7 +1583,7 @@ def build_page(style):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--style", choices=sorted(STYLES), default="H")
+    ap.add_argument("--style", choices=sorted(STYLES), default="J")
     ap.add_argument("--out", default=None,
                     help="output PNG (default: /output/entry.png)")
     args = ap.parse_args(argv)

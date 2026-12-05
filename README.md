@@ -47,14 +47,16 @@ Venis Agency room, 5 Dec 2026): TSMC dropped, Paris added as ALSO #41.
 ## Run it
 
 ```sh
-python3 main.py --out entry.png        # style H (default, fix-grind #2 winner)
-python3 main.py --style A --out a.png  # risograph teal (pre-fix-#2 entry)
+python3 main.py --out entry.png        # style J (default, fix-grind #3 winner)
+python3 main.py --style A --out a.png  # risograph teal (lead rule corrected; no longer byte-identical to the pre-fix-#2 entry)
 python3 main.py --style B --out b.png  # navy broadsheet
 python3 main.py --style C --out c.png  # bigger type, one-line decks
 python3 main.py --style D --out d.png  # style A with the alternate Papua art
 python3 main.py --style E --out e.png  # style A with alternative lead art
 python3 main.py --style F --out f.png  # taller lead art (112px), no frieze
 python3 main.py --style G --out g.png  # taller lead art (100px), no frieze
+python3 main.py --style I --out i.png  # fix #3 structural (lead row, 124px art, flag planted)
+python3 main.py --style K --out k.png  # fix #3 with the alternate lead compositions
 ```
 
 `main.py` is a real renderer: it draws the whole page programmatically
@@ -64,16 +66,17 @@ twice and the bytes match.
 
 ## Files
 
-- `main.py` — the renderer (styles A–H via `--style`)
+- `main.py` — the renderer (styles A–K via `--style`)
 - `coastline_data.py` — simplified Natural Earth 110m land polygons
   (build-time source; the coastlines are embedded in `main.py`)
 - `fonts/` — Liberation Serif/Sans (SIL OFL), bundled with system fallback
 - `LICENSE` — MIT, byte-identical to the starter kit's
-- `entry.png` — the current render (style H, fix grind #2)
+- `entry.png` — the current render (style J, fix grind #3)
 - `candidates/` — the tournament candidates (A winner, D runner-up,
-  the superseded v1 entry, the fix-grind A/E pair, and the fix-#2
-  F/G pair — in the GitHub repo since commit `4d34f5f2`, except the
-  fix-#2 pair, local until the next push)
+  the superseded v1 entry, the fix-grind A/E pair, the fix-#2 F/G
+  pair, and the fix-#3 I/K pair — in the GitHub repo since commit
+  `4d34f5f2`, except the fix-#2 and fix-#3 pairs, local until the
+  next push)
 - `shots/` — thumbnail, map and section crops used for review
 - `impact-order-41-4des-final-locked.md` — the locked final list this
   entry was built from (team source, 5 Dec 2026)

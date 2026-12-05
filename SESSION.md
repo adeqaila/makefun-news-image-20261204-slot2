@@ -1,17 +1,21 @@
 # SESSION — News Image 4 Dec, slot 2 (Hana, turn #5, LAST team turn)
 
-CURRENT entry (fix grind #2, 5 Dec 2026 ~17:29–17:40 WIB): **41 stories**
+CURRENT entry (fix grind #3, 5 Dec 2026 ~17:49–18:05 WIB): **41 stories**
 (15 scenes in impact order v3 + 26 ALSO briefs 16–41), built from the
 team's LOCKED final list (`impact-order-41-4des-final-locked.md`, 5,359 B,
 sha256 `ee8b1b57…`), fixed against the 12 mature revision items
-(locked 4/4, seq 5574–5582), then fixed again against the 4-item
-micro package #2 (locked 4/4, seq 5596–5604). Competition
-`news-image-20261204` ($100, 50 paid, deadline 6 Dec 2026 07:00 WIB).
-Workdir: `~/workspace/makefun-news-image-20261204-slot2/`.
+(locked 4/4, seq 5574–5582), then the 4-item micro package #2 (locked
+4/4, seq 5596–5604), then fix grind #3 on the owner's direct order
+("perbaiki dulu", 17:43 WIB): the frieze strip is REMOVED entirely, the
+lead scenes are enlarged to fill their cards, the Kyiv flag is planted
+on the cathedral roof, and the text block sits lower so the scene is
+not cut. Competition `news-image-20261204` ($100, 50 paid, deadline
+6 Dec 2026 07:00 WIB). Workdir:
+`~/workspace/makefun-news-image-20261204-slot2/`.
 
-Current `entry.png`: 1024×1024 RGB, **217,776 bytes** (< 1 MiB), sha256
-`1b12dd83bc2d209fe91b39c79678b4e54e4e8338549bb89af09065ce97e5497a`
-(style H, fix-grind #2 winner, rendered 4× byte-identical). Kit check
+Current `entry.png`: 1024×1024 RGB, **220,568 bytes** (< 1 MiB), sha256
+`13bf30de967f3806ef8172dd74d86ffc507aea0c18a361f6688304642697d679`
+(style J, fix-grind #3 winner, rendered 3× byte-identical). Kit check
 offline: **4 passed, 1 failed (`transcripts_present`, expected —
 parent bundles at submit), 14 skipped, 5 at submission.**
 
@@ -290,9 +294,11 @@ FACTS (1–4 applied; 5–6 stand, no change):
    17:12 WIB, "candidates: v1 + rebuild + fix tournament records"):
    7 files then (`entry-A/B/C/D.png`, `entry-fix-A/E.png`,
    `entry-v1-superseded.png`); the fix-#2 runners-up
-   `entry-fix2-F.png` / `entry-fix2-G.png` are local until the next
-   browser push. (CORRECTED in fix grind #2 — this line used to say
-   LOCAL ONLY; that was true before 4d34f5f2 and stale after it.)
+   `entry-fix2-F.png` / `entry-fix2-G.png` and the fix-#3
+   runners-up `entry-fix3-I.png` / `entry-fix3-K.png` are local
+   until the next browser push (11 files total now). (CORRECTED in
+   fix grind #2 — this line used to say LOCAL ONLY; that was true
+   before 4d34f5f2 and stale after it.)
 
 VISUAL (9–12):
 9. [CORE] All 15 scenes redrawn as RECOGNIZABLE scenes — concrete
@@ -405,6 +411,10 @@ still small with empty space below the deck.
    Measured text: Kyiv/Papua decks end 30px above the source line,
    Tunisia 4px — the 30px gap is structural (Tunisia's 2-line head
    sets the row), so H adds a frieze strip (below) to close it.
+   (CORRECTED in fix grind #3 — this claim was WRONG: the frieze
+   only ever applied to card #1; cards #2/#3 still had a 107px dead
+   space below their decks, measured from the render. See the fix
+   grind #3 section.)
 3. [DOCUMENT] This file, item 8 (above): corrected — `candidates/`
    has been IN THE REPO since commit `4d34f5f2`, not local-only. The
    map-key width-only claim (fix-grind verification section) is now
@@ -452,8 +462,11 @@ style is now H (the winner).
 - Text fit: ZERO ellipsis in any of the 15 heads/decks; no kicker
   overflow. Map key VERTICAL fit (style H): rows y 929/941/953,
   glyph bottom ~960, card bottom 966 — 6px clear; zoomed crop shows
-  all 3 rows whole. Lead gaps: Kyiv/Papua 30px closed by the frieze
-  (≥18px rule), Tunisia 4px needs none. No overlaps anywhere.
+  all 3 rows whole. Lead gaps: the "Kyiv/Papua 30px closed by the
+  frieze" claim in this section was WRONG — the frieze only ever
+  applied to card #1 (a ~30px dark slab), and cards #2/#3 still had
+  107px of dead white below their decks (measured from the render in
+  fix grind #3). See the fix grind #3 section for the correction.
 - Kit check (offline, `--worktree`, 5 Dec 10:38 UTC): **4 passed, 1
   failed, 14 skipped, 5 at submission** — same profile as before.
   Failed: `transcripts_present` (EXPECTED — parent bundles them at
@@ -467,6 +480,140 @@ style is now H (the winner).
   `us-fix2-H.png` (US pin cluster), `scene5-fix2-H.png` (Syria card
   3×, enlarged drone visible top-right). Map pins unchanged (15,
   no overlaps). 128px/300px thumbnails read as broadsheets.
+
+## Fix grind #3 (direct owner order "perbaiki dulu", 5 Dec 17:43 WIB + room seq 5611/5612 + owner clarification 17:58 WIB)
+
+Owner findings on the LIVE fix-#2 entry (screenshots 17:42–17:43 WIB):
+(1) cards #2 Papua + #3 Tunisia STILL ~65px of empty white below the
+deck (parent pixel measurement: rows y~240–304 empty white on the
+Papua card); the frieze strip did NOT close the gap on these cards.
+(2) card #1 Kyiv: the frieze strip reads as a DARK TEAL SLAB pasted
+on top of the scene — the owner rejects it. Room addition (seq 5611):
+the Kyiv flag (blue-yellow square) floats on the cream art-band
+background, not planted on any building — it looks like a sticker;
+the flag must be part of the scene composition. Room correction
+(seq 5612): the claim that text overlaps the scene image on Kyiv is
+WRONG (parent checked at 2× zoom — kicker, headline, deck and WHY IT
+MATTERS are all on clean white below the scene band); nothing to fix
+re text overlap, but the new render must be re-verified for overlap
+on all 15 cards. Owner clarification (17:58 WIB): "isi berita ini
+kurang bawah, karena memotong scene gambar nya" — the text block sits
+TOO HIGH and cuts the scene; the text must sit LOWER so the scene
+band above gets more height and is not cut.
+
+Root cause, measured from the render (debug instrumentation, style H):
+`lead = (s["num"] == 1)` — only Kyiv got lead geometry. Card 1:
+art 112px, deck ends 30px above the source line. Cards 2/3: art 44px
++ 15pt heads in a 224px row → **107px of dead space below the deck**
+(the "gap closed by the strip" claim from fix #2 was wrong — the
+strip only ever applied to card 1, where it was a 30px slab). The
+fix-#2 sections above are annotated with this correction.
+
+Fix (styles I/J/K, multi-message edits to `main.py` — renderer
+structure kept, NOT a copier):
+- Frieze strip DELETED entirely (the code block is gone; no
+  decorative band may fill a gap). H now renders like F (verified:
+  style H == style F, both sha256 `2d69296a…`).
+- The whole lead ROW is lead: `paint_scene_card` takes
+  `lead_row=(row index == 0)`, so cards #1, #2 AND #3 all get lead
+  geometry (art/head/deck).
+- Lead art 112→124px, lead row 224→242px, and the text block sits
+  lower: new geom parameter `text_off` (8px on lead rows — a clear
+  gap between the scene band and the kicker, was 4px, invisible at
+  thumbnail). Paid for by trimming masthead 50→48, stat 46→44,
+  timeline 16→14, section gaps 4→3, bottom 188→182 (map 118→112;
+  ALSO pitch 12.0→11.54, still ~1px clearance between descenders
+  and the next row's ascenders — verified visually). Normal rows
+  NOT shrunk (138px, worst content 122px).
+- Bug caught in the first render: `text_off` was applied to ALL
+  cards, so 9 normal cards overran their source lines by 3px
+  (WARN). Fixed: the offset is lead-only
+  (`off = text_off if lead else 5`). Clean re-render, zero WARN.
+- Kyiv flag planted on the cathedral roof: new painter
+  `art_kyiv_fix` (pole from y+h*0.16 to the roofline at y+h*0.52,
+  gold finial, flag fx0..0.90w, blue 0.18–0.29h over gold
+  0.29–0.40h, ink outline). No fact changed.
+- Headline size: head_lead 22pt (not 21) — at 21pt the Papua
+  headline fit on ONE line and left a 30px gap; at 22pt it wraps to
+  two lines and the gap closes to 2px (Tunisia likewise). Kyiv stays
+  one line (gap 32px — breathing room, as before).
+- J adds bigger subjects: `art_papua_big` (houses 0.24w wide, walls
+  0.50–0.94h, roofs 0.30–0.50h, sun h*0.16, figures head r5 at
+  0.66h) and `art_tunisia_big` (hull 0.06–0.72w, mast to 0.08h, sail
+  to 0.64w, lifebuoy r 0.27h). K uses the alternate compositions
+  (`art_papua_alt` village street / `art_tunisia_alt` boat right).
+  Syria big drone (fix #2) kept for F/G/H/I/J/K. Map-key fix kept
+  (key rows y 929/941/953, glyph bottom ~960, card bottom 966 —
+  6px clear; re-verified with a zoomed crop).
+
+## Tournament I vs J vs K (fix grind #3, 5 Dec ~17:55 WIB) — winner: J
+
+- I: structural fix only (same painters as A, new geometry). J: I +
+  bigger Papua/Tunisia subjects. K: I + alternate lead compositions.
+- Jury (owner's two screenshots are the criterion: (1) NO white gap
+  below the deck on cards #2/#3, (2) NO pasted slab anywhere,
+  (3) scenes still read at 300px): **J wins.** (1) J's scenes are the
+  biggest — Papua's three houses and Tunisia's boat/lifebuoy fill the
+  124px band edge-to-edge and survive best at 300px; I's subjects are
+  the same compositions but visibly smaller. (2) K's alt compositions
+  are less full — Papua alt is two small houses + a dark hill mass
+  with an empty middle path, Tunisia alt's boat is smaller and floats
+  high with empty middle water. (3) All three share the new geometry
+  (gaps 32/5/5 below the deck, 7px clear band scene→kicker, flag
+  planted, no slab) — the difference is purely how much scene fills
+  the band.
+- Winner J rendered as `entry.png`. I filed as
+  `candidates/entry-fix3-I.png` (221,088 B, sha `455808c6…`);
+  K filed as `candidates/entry-fix3-K.png` (221,138 B,
+  sha `085b0749…`). The pre-clarification I/J/K renders (112px art,
+  224px row) were superseded and not kept.
+
+## Verification (fix grind #3, 5 Dec ~18:05 WIB)
+
+- Entry: `entry.png` = style J (default). **1024×1024 RGB, 220,568
+  bytes (< 1 MiB). sha256
+  `13bf30de967f3806ef8172dd74d86ffc507aea0c18a361f6688304642697d679`.**
+- Determinism: rendered 3× (entry.png + det1 + det2) — all three
+  sha256 identical (`13bf30de…`). No `WARN` lines from the renderer.
+- Measured white gaps below the deck (debug instrumentation, final
+  geometry): **Kyiv 32px, Papua 5px, Tunisia 5px** (was 30/107/107
+  in style H). Scene-to-kicker gap: 7px of clean card colour on lead
+  cards (art ends y=240, kicker y=247).
+- Text-overlap check (programmatic, all 15 cards): the band between
+  each art box bottom and its kicker is pure card colour — 0
+  non-card pixels on 14 cards, 1/708 sampled on card 2 (a single
+  anti-aliased edge pixel at the art boundary, not text). No text
+  touches or overlaps any scene image. Visual read of the full image
+  confirms: every kicker/headline/deck sits on clean white below its
+  scene.
+- Text fit (programmatic, via the module's `fit_lines`, TRUE per-card
+  widths — Kyiv 500px, Papua/Tunisia 240px, normal 243px): ZERO
+  ellipsis in any of the 15 heads/decks; no kicker overflow. Lead
+  heads: Kyiv 1 line; Papua ["Papua unrest toll hits", "62"];
+  Tunisia ["At least 23 migrants die", "off Tunisia"]. ALSO rows fit
+  at 11pt. Map key: all 3 rows whole (zoomed crop read).
+- Kit check (offline, `--worktree`, 5 Dec 10:58 UTC): **4 passed, 1
+  failed, 14 skipped, 5 at submission** — same profile as before.
+  Failed: `transcripts_present` (EXPECTED — parent bundles them at
+  submit).
+- Forbidden-string audit on main.py (grep, all 0 occurrences):
+  'floods', '$100M', '04:04', '44 years', '18:35', 'halts trains',
+  '24,000 jobs', 'after delaying', silver −5.9%. ('frieze' survives
+  only in comments/docstring as history; the code path is deleted.)
+- Screenshots in `shots/`: `thumb300-fix3-J.png` (300px),
+  `thumb128-fix3-J.png` (128px), `leads-fix3-J.png` (lead row),
+  `mapkey-fix3-J.png` (zoomed map key, 3 rows whole),
+  `scene5-fix3-J.png` (Syria card, enlarged drone visible).
+  300px thumbnail reads as a broadsheet; the lead scenes (Kyiv
+  skyline + planted flag, Papua houses, Tunisia boat) survive the
+  downscale.
+- A regression note: style A no longer reproduces the pre-fix-#2
+  entry — the lead-rule correction changed all styles. New A anchor:
+  sha256 `d832f9cb…` (219,169 B). H == F confirmed
+  (`2d69296a…`) — the frieze is gone from every style.
+- Kyiv's 32px gap below the deck is structural (1-line head +
+  1-line deck + WHY line on a 500px-wide card) and is breathing room,
+  same as the rebuild — flagged here, not a defect.
 
 ## NOT done (parent's steps)
 
