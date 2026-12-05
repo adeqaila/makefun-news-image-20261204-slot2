@@ -15,6 +15,12 @@ output is a single deterministic PNG. Run it twice and the bytes match.
 Style A (default) is the risograph broadsheet: deep teal ink, coral
 accent, gold rule, warm cream paper. Style B is a navy broadsheet.
 Style C is A with taller art and one-line decks (roomier cards).
+Style D is A with the alternate Papua composition (tents + mountains).
+
+Rebuilt from the LOCKED final list
+(impact-order-41-4des-final-locked.md, 41 items, impact order v3):
+15 scenes in v3 order, 26 ALSO briefs, 6-number strip. TSMC and
+Bitcoin are out; Paris is ALSO #41.
 """
 import argparse
 import math
@@ -47,8 +53,15 @@ STYLES = {
         sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
         datecheck=(238, 222, 178),
     ),
+    "D": dict(
+        paper=(246, 238, 221), card=(255, 251, 242), ink=(14, 74, 74),
+        ink_dark=(18, 48, 46), coral=(228, 87, 46), gold=(217, 164, 65),
+        sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
+        datecheck=(238, 222, 178),
+    ),
 }
 # C differs from A only in card geometry (bigger type, one-line decks).
+# D is A with the alternate Papua composition (tents + mountains).
 GEOM = {
     "A": dict(art_lead=62, art_norm=34, head_lead=21, head_norm=15,
               deck_lead=11, deck_norm=10, deck_lines=2),
@@ -56,6 +69,8 @@ GEOM = {
               deck_lead=11, deck_norm=10, deck_lines=2),
     "C": dict(art_lead=62, art_norm=34, head_lead=21, head_norm=16,
               deck_lead=11, deck_norm=11, deck_lines=1),
+    "D": dict(art_lead=62, art_norm=34, head_lead=21, head_norm=15,
+              deck_lead=11, deck_norm=10, deck_lines=2),
 }
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -187,11 +202,12 @@ COASTLINE = [
 ]
 
 # ---------------------------------------------------------------- story data
-# Every item below is from the team's verified list (Yuri seq 5346 +
-# reconciled Kyiv 14/88 + primary-source checks in SESSION.md). The
-# expansion candidates from seq 5527 are NOT used: they stay out until
-# Yuri posts them verified. To extend ALSO, append to BRIEFS; the layout
-# reflows (one column up to 14 briefs, two columns beyond).
+# Every item below is from the LOCKED final list
+# (impact-order-41-4des-final-locked.md, sha256 ee8b1b57…, 5,359 B):
+# 15 scenes in impact order v3 + 26 ALSO briefs. TSMC is dropped
+# (unit $100B + 5 Dec anchor); Bitcoin is not in the list. To extend
+# ALSO, append to BRIEFS; the layout reflows (one column up to 14
+# briefs, two columns beyond).
 
 SCENES = [
     dict(num=1, kicker="KYIV · UKRAINE", city="Kyiv", lon=30.5, lat=50.4,
@@ -201,109 +217,108 @@ SCENES = [
          why="The toll was revised on 4 Dec — the city's official count, "
              "not the first reports.",
          src="Kyiv Prosecutor · Reuters", chip="CONFIRMED", art="kyiv"),
-    dict(num=2, kicker="MUMBAI · INDIA", city="Mumbai", lon=72.8, lat=19.1,
-         head="RBI lifts repo rate to 6.00%",
-         deck="A 5–1 vote raises the rate 50bp; growth seen at 7.5%.",
-         src="RBI · Reuters", chip="OFFICIAL", art="rbi"),
-    dict(num=3, kicker="STRAIT OF HORMUZ", city="Hormuz", lon=56.5, lat=27.0,
-         head="Iran claims three tankers hit mines",
-         deck="The IRGC claim is unconfirmed; CENTCOM says the transit "
-              "lane is clear.",
-         src="IRGC · CENTCOM", chip="CLAIM", art="hormuz"),
-    dict(num=4, kicker="WASHINGTON · USA", city="Washington", lon=-77.0,
+    dict(num=2, kicker="WAMENA · PAPUA", city="Papua", lon=138.9, lat=-4.1,
+         head="Papua unrest toll hits 62",
+         deck="62 dead in Papua — 39 in Wamena; 69 hurt, 11,111 displaced.",
+         src="Polri · AP", chip="CONFIRMED", art="papua"),
+    dict(num=3, kicker="TUNISIA · MEDITERRANEAN", city="Tunisia", lon=10.5,
+         lat=35.0, head="At least 23 migrants die off Tunisia",
+         deck="Boat sinks off the east coast; four children among the dead.",
+         src="Reuters · AFP", chip="CONFIRMED", art="tunisia"),
+    dict(num=4, kicker="RIYADH · SAUDI ARABIA", city="Riyadh", lon=46.7,
+         lat=24.7, head="Saudi defences down Houthi missile",
+         deck="A cruise missile aimed at Riyadh is destroyed at 01:04 GMT.",
+         src="SPA · Reuters", chip="CONFIRMED", art="saudi"),
+    dict(num=5, kicker="DARAA · SYRIA", city="Daraa", lon=36.1, lat=32.6,
+         head="IDF kills 6 'armed suspects' in Syria",
+         deck="Six killed near the Yarmouk Basin after fire on an Israeli "
+              "drone.",
+         src="Reuters", chip="OFFICIAL", art="syria"),
+    dict(num=6, kicker="WASHINGTON · USA", city="Washington", lon=-77.0,
          lat=38.9, head="US payrolls fall 6,000 in November",
-         deck="Jobs fell against a +90,000 forecast; jobless rate 4.0%.",
-         src="BLS", chip="OFFICIAL", art="payrolls"),
-    dict(num=5, kicker="BEIJING · CHINA", city="Beijing", lon=116.4, lat=39.9,
-         head="Kim ends first China state visit in 44 years",
-         deck="The North Korean leader's 1–3 Dec trip ends by train at dawn.",
-         src="KCNA · Al Jazeera", chip="CONFIRMED", art="kim"),
-    dict(num=6, kicker="MANILA · PHILIPPINES", city="Manila", lon=121.0,
-         lat=14.6, head="Sara Duterte testifies at her trial",
-         deck="The vice-president takes the stand on Day 49 of her "
-              "impeachment trial.",
-         src="Senate · Inquirer", chip="CONFIRMED", art="sara"),
-    dict(num=7, kicker="SYDNEY · AUSTRALIA", city="Sydney", lon=151.2,
-         lat=-33.9, head="Sydney swelters at 41.7°C",
-         deck="Airport 41.7°C, city 40.3°C, as a total fire ban covers "
-              "the region.",
-         src="ABC · BoM", chip="OFFICIAL", art="sydney"),
-    dict(num=8, kicker="SAN FRANCISCO · USA", city="San Francisco",
+         deck="Jobs fell against a +90,000 forecast; jobless rate holds "
+              "at 4.0%.",
+         src="BLS · Reuters", chip="OFFICIAL", art="payrolls"),
+    dict(num=7, kicker="STRAIT OF HORMUZ", city="Hormuz", lon=56.5, lat=27.0,
+         head="Iran claims three tankers hit mines",
+         deck="The IRGC claim is unconfirmed; two tankers turned back.",
+         src="IRGC · CENTCOM", chip="CLAIM", art="hormuz"),
+    dict(num=8, kicker="SEOUL · SOUTH KOREA", city="Seoul", lon=127.0,
+         lat=37.5, head="Kospi plunges 5.01% after record peak",
+         deck="Intraday peak 5,682.55, close 5,241.55; Samsung −6.07%, "
+              "SK hynix −6.28%.",
+         src="Yonhap · KRX", chip="CONFIRMED", art="kospi"),
+    dict(num=9, kicker="SAN FRANCISCO · USA", city="San Francisco",
          lon=-122.4, lat=37.8, head="OpenAI revenue ~20% below target",
          deck="WSJ reports the shortfall; Nvidia fell 7.8% after delaying "
               "its SEC filing.",
          src="WSJ · Reuters", chip="CONFIRMED", art="chip"),
-    dict(num=9, kicker="SEOUL · SOUTH KOREA", city="Seoul", lon=127.0,
-         lat=37.5, head="Kospi plunges 5.01% after record peak",
-         deck="The index hit 5,682.55 intraday, then closed at 5,241.55; "
-              "Samsung −6.07%.",
-         src="Yonhap", chip="CONFIRMED", art="kospi"),
-    dict(num=10, kicker="GENEVA · SWITZERLAND", city="Geneva", lon=6.1,
-         lat=46.2, head="Sindarov leads 5½–3½ after Game 9 draw",
-         deck="Game 9 drawn at the Bodmer Foundation; the title match "
-              "goes on.",
-         src="FIDE · Chess.com", chip="CONFIRMED", art="chess"),
-    dict(num=11, kicker="NEW YORK · USA", city="New York", lon=-74.0,
-         lat=40.7, head="Bitcoin breaks below $50,000",
-         deck="The coin fell ~14% from Thursday's slide; AP puts it at "
-              "$49,087.",
-         src="AP", chip="CONFIRMED", art="bitcoin"),
-    dict(num=12, kicker="GREENBELT · USA", city="Greenbelt", lon=-76.9,
-         lat=39.0, head="Bolton jailed for six months",
-         deck="The ex-adviser is fined $2.25m and must surrender 8 Feb 2027.",
-         src="AP · CBS", chip="CONFIRMED", art="bolton"),
-    dict(num=13, kicker="CAPE CANAVERAL · USA", city="Cape Canaveral",
-         lon=-80.5, lat=28.4, head="Falcon 9 lofts CHORUS at 12:55 UTC",
-         deck="Booster B1090 flies a 15th time; NROL-132 follows "
-              "Saturday 19:48 UTC.",
-         src="SpaceX", chip="CONFIRMED", art="space"),
-    dict(num=14, kicker="ROME · ITALY", city="Rome", lon=12.5, lat=41.9,
-         head="24-hour strike disrupts Italy's trains",
-         deck="Flights and ports hit too, rallies in 11 cities; some "
-              "services protected.",
-         src="US Embassy · ENAC", chip="CONFIRMED", art="italy"),
-    dict(num=15, kicker="RIYADH · SAUDI ARABIA", city="Riyadh", lon=46.7,
-         lat=24.7, head="Saudi defences down Houthi missile",
-         deck="A cruise missile aimed at Riyadh is destroyed at 04:04, "
-              "second night in a row.",
-         src="SPA · Reuters", chip="CONFIRMED", art="saudi"),
+    dict(num=10, kicker="MUMBAI · INDIA", city="Mumbai", lon=72.8, lat=19.1,
+         head="RBI lifts repo rate to 6.00%",
+         deck="A 5–1 vote raises the rate 50bp; growth seen at 7.5%.",
+         src="RBI · media India", chip="OFFICIAL", art="rbi"),
+    dict(num=11, kicker="SYDNEY · AUSTRALIA", city="Sydney", lon=151.2,
+         lat=-33.9, head="Woolworths database of ~14m breached",
+         deck="Database holding ~14m records breached; impact still "
+              "assessed.",
+         src="Woolworths Group · AAP", chip="REPORTED", art="woolworths"),
+    dict(num=12, kicker="ANTANANARIVO · MADAGASCAR", city="Antananarivo",
+         lon=47.5, lat=-18.9, head="Warrant out for ex-president Rajoelina",
+         deck="Anti-Corruption Court seeks Rajoelina and ex-PM Ntsay; "
+              "Interpol asked.",
+         src="Reuters", chip="OFFICIAL", art="madagascar"),
+    dict(num=13, kicker="SEOUL · SOUTH KOREA", city="Seoul", lon=127.0,
+         lat=37.5, head="Yoon term cut 30 → 23 years in drone case",
+         deck="Seoul High Court cuts the term; a life-sentence appeal is "
+              "separate.",
+         src="Reuters", chip="CONFIRMED", art="yoon"),
+    dict(num=14, kicker="OTTAWA · CANADA", city="Ottawa", lon=-75.7, lat=45.4,
+         head="Canada adds 24,000 jobs in November",
+         deck="Jobless rate falls to 6.4% from 6.7%; full-time jobs up "
+              "47,200.",
+         src="StatCan · Reuters", chip="OFFICIAL", art="canada"),
+    dict(num=15, kicker="BEIJING · CHINA", city="Beijing", lon=116.4, lat=39.9,
+         head="Kim ends first China visit since 1982",
+         deck="The North Korean leader's 1–3 Dec trip ends by train at dawn.",
+         src="KCNA · Al Jazeera", chip="CONFIRMED", art="kim"),
 ]
 
 BRIEFS = [
-    "Papua floods kill 62; 11,111 displaced — Polri",
-    "Yoon term cut 30 → 23 years — Seoul High Court",
-    "NROL-132 slips to Sat 19:48 UTC — SpaceX",
-    "Woolworths loses ACCC court case — Federal Court",
-    "Woolworths hack hits ~14m records — AAP",
+    "Lebanon detains 13 after Hezbollah clashes — Army",
     "Monash IVF confirms patient data copied — ASX",
-    "Alston: 500+ Davao killings, no probes — Inquirer",
-    "Gambia votes Sat; Barrow seeks third term — Reuters",
-    "COSAFA U17 kicks off in Maputo — COSAFA",
-    "Seoul fines 15 airlines over fares — Korea Herald",
-    "US jobless rate holds at 4.0% — BLS",
-    "RBI lifts growth forecast to 7.5% — RBI",
-    # --- Yuri's verified expansion (seq 5530), nos. 28-38 + Paris ---
-    "Canada adds 24,000 jobs; jobless 6.4% — StatCan",
-    "TSMC $100bn top-up was already counted — Reuters",
-    "Arrest warrant issued for Rajoelina — Madagascar",
-    "At least 23 die as boat sinks off Tunisia — Reuters",
+    "Sara testifies on Day 49 — AsiaToday · Rappler",
+    "Bolton jailed 6 months; fined $2.25m — CNN · WSJ",
+    "Italy strike halts trains — Transport Ministry · ENAC",
+    "Sydney swelters at 41.7°C — ABC · BoM",
     "OECD lifts 2026 growth outlook to 3.2% — OECD",
-    "Gold, silver plunge intraday, then recover — Reuters",
-    "Lebanon arrests 13 after Hezbollah clashes — Army",
     "Kazakhstan holds rate at 15.75% — National Bank",
+    "Alston testifies on Davao death squad — ICC · UN",
+    "Mercosur summit opens in Montevideo — Reuters",
+    "Gambia on vote eve; Barrow seeks 3rd term — Xinhua",
+    "Woolworths loses ACCC case — Federal Court",
+    "Gold plunges intraday, then recovers — Reuters",
+    "Chameleone Requiem Mass in Rubaga — New Vision",
+    "Korea fines 15 airlines over fares — Yonhap",
     "Plane drops leaflets over Havana — Reuters",
-    "IDF says 6 armed suspects killed in Syria — Reuters",
     "Colombia arrests 3 over Cali media bombing — Police",
-    "40 nations vow tougher shadow-fleet crackdown — AP",
+    "Argentina takes Mercosur presidency — Reuters",
+    "CHORUS up 12:55 UTC — SpaceX · Spaceflight Now",
+    "NROL-132 slips to Sat 19:48 UTC — SpaceX",
+    "Chameleone tribute concert in Lugogo — New Vision",
+    "Japan U-17 beats Colombia 2–1, Muñoz 73' — FIFA",
+    "Sindarov 5½–3½ after Game 9 — FIDE · Chess.com",
+    "COSAFA U-17 kicks off in Maputo — COSAFA",
+    "Hanukkah begins at sundown Friday — Hebcal",
+    "40 nations target shadow fleet — AP · Reuters",
 ]
 
 STATS = [
-    ("14", "DEAD IN KYIV", 1),
-    ("6.00%", "RBI REPO RATE", 2),
-    ("−6,000", "US NOVEMBER PAYROLLS", 4),
-    ("62", "DEAD IN PAPUA", 16),
-    ("−5.01%", "KOSPI CLOSE", 9),
-    ("+24,000", "CANADA JOBS ADDED", 28),
+    ("62", "DEAD IN PAPUA", 2),
+    ("≥23", "DEAD OFF TUNISIA", 3),
+    ("14/88", "KILLED / HURT IN KYIV", 1),
+    ("−6,000", "US NOVEMBER PAYROLLS", 6),
+    ("−5.01%", "KOSPI CLOSE", 8),
+    ("~14m", "WOOLWORTHS RECORDS", 11),
 ]
 
 TIMELINE = [
@@ -317,8 +332,8 @@ TIMELINE = [
 DATE_CHECK = ("DATE CHECK — NOT 4 DECEMBER: ECB €112m study · England flu "
                "3,834 · Nyala UN condemnation · González returns · Boko "
                "Haram — all 3 Dec, left out. ALSO NOT USED: 'TSMC $100bn new "
-               "money' (already counted) · 'Cuba pilot defected' (no "
-               "defection).")
+               "money' (dropped: unit $100B + 5 Dec anchor) · 'Cuba pilot "
+               "defected' (no defection).")
 
 FOOTER_LINE = ("Every story above happened or was first reported on Friday "
                "4 December 2026. Scenes are drawn, not photographs.")
@@ -608,11 +623,169 @@ def art_saudi(d, x, y, w, h, P):
     disc(d, bx, by, 4, P["coral"])
 
 
+def art_papua(d, x, y, w, h, P):
+    _sky(d, x, y, w, h, P)
+    disc(d, x + w * 0.82, y + h * 0.26, h * 0.18, P["gold"])
+    # highland hills, ink silhouette
+    d.polygon([(x, y + h), (x + w * 0.30, y + h * 0.45), (x + w * 0.55, y + h)],
+              fill=P["ink"])
+    d.polygon([(x + w * 0.35, y + h), (x + w * 0.65, y + h * 0.38),
+               (x + w, y + h)], fill=P["ink"])
+    # small houses
+    for cx in (0.18, 0.42):
+        hx = x + w * cx
+        d.rectangle([hx, y + h * 0.72, hx + w * 0.12, y + h * 0.92],
+                    fill=P["card"])
+        d.polygon([(hx - 2, y + h * 0.72), (hx + w * 0.06, y + h * 0.60),
+                   (hx + w * 0.12 + 2, y + h * 0.72)], fill=P["coral"])
+    # walking figures (displaced people, simple silhouettes, not graphic)
+    for fx in (0.62, 0.72, 0.82):
+        px = x + w * fx
+        disc(d, px, y + h * 0.72, 3, P["ink_dark"])
+        d.line([px, y + h * 0.75, px, y + h * 0.90], fill=P["ink_dark"],
+               width=2)
+
+
+def art_papua_b(d, x, y, w, h, P):
+    # variant B: mountains + tents (displaced families sheltering)
+    _sky(d, x, y, w, h, P)
+    disc(d, x + w * 0.18, y + h * 0.28, h * 0.20, P["gold"])
+    d.polygon([(x, y + h), (x + w * 0.28, y + h * 0.30), (x + w * 0.58, y + h)],
+              fill=P["ink"])
+    d.polygon([(x + w * 0.45, y + h), (x + w * 0.75, y + h * 0.42),
+               (x + w, y + h)], fill=P["ink"])
+    for cx, c in ((0.55, P["coral"]), (0.78, P["ink_dark"])):
+        tx = x + w * cx
+        d.polygon([(tx, y + h * 0.78), (tx + w * 0.07, y + h * 0.58),
+                   (tx + w * 0.14, y + h * 0.78)], fill=c)
+        d.rectangle([tx + w * 0.055, y + h * 0.78, tx + w * 0.085,
+                     y + h * 0.88], fill=P["card"])
+    d.rectangle([x, y + h * 0.88, x + w, y + h * 0.92], fill=P["ink"])
+
+
+def art_tunisia(d, x, y, w, h, P):
+    d.rectangle([x, y, x + w, y + h], fill=P["sea"])
+    for wy in (0.62, 0.78):
+        d.arc([x + w * 0.05, y + h * wy, x + w * 0.45, y + h * (wy + 0.22)],
+              180, 360, fill=P["card"], width=2)
+        d.arc([x + w * 0.55, y + h * wy, x + w * 0.95, y + h * (wy + 0.22)],
+              180, 360, fill=P["card"], width=2)
+    # tilted boat
+    d.polygon([(x + w * 0.28, y + h * 0.45), (x + w * 0.68, y + h * 0.55),
+               (x + w * 0.62, y + h * 0.72), (x + w * 0.34, y + h * 0.62)],
+              fill=P["ink_dark"])
+    d.line([x + w * 0.48, y + h * 0.50, x + w * 0.48, y + h * 0.28],
+           fill=P["ink_dark"], width=2)
+    # life ring
+    d.ellipse([x + w * 0.76, y + h * 0.30, x + w * 0.92, y + h * 0.58],
+              outline=P["coral"], width=3)
+    d.ellipse([x + w * 0.81, y + h * 0.38, x + w * 0.87, y + h * 0.50],
+              outline=P["coral"], width=2)
+
+
+def art_syria(d, x, y, w, h, P):
+    _sky(d, x, y, w, h, P)
+    disc(d, x + w * 0.85, y + h * 0.26, h * 0.20, P["gold"])
+    # dunes
+    d.polygon([(x, y + h), (x + w * 0.25, y + h * 0.60), (x + w * 0.60, y + h)],
+              fill=P["ink"])
+    d.polygon([(x + w * 0.45, y + h), (x + w * 0.70, y + h * 0.55),
+               (x + w, y + h)], fill=P["ink"])
+    # watchtower
+    d.rectangle([x + w * 0.12, y + h * 0.42, x + w * 0.20, y + h * 0.90],
+                fill=P["ink"])
+    d.rectangle([x + w * 0.08, y + h * 0.34, x + w * 0.24, y + h * 0.44],
+                fill=P["ink"])
+    # small drone overhead
+    dx, dy = x + w * 0.62, y + h * 0.30
+    d.line([dx - 8, dy, dx + 8, dy], fill=P["coral"], width=3)
+    d.line([dx, dy - 4, dx, dy + 4], fill=P["coral"], width=3)
+    disc(d, dx, dy, 3, P["ink_dark"])
+
+
+def art_madagascar(d, x, y, w, h, P):
+    _sky(d, x, y, w, h, P)
+    # island silhouette
+    d.polygon([(x + w * 0.15, y + h * 0.25), (x + w * 0.30, y + h * 0.20),
+               (x + w * 0.42, y + h * 0.45), (x + w * 0.38, y + h * 0.85),
+               (x + w * 0.22, y + h * 0.80), (x + w * 0.12, y + h * 0.50)],
+              fill=P["ink"])
+    # warrant document with seal
+    d.rectangle([x + w * 0.55, y + h * 0.22, x + w * 0.92, y + h * 0.82],
+                fill=P["card"], outline=P["ink"], width=2)
+    for i in range(3):
+        d.line([x + w * 0.60, y + h * (0.32 + i * 0.12),
+                x + w * 0.87, y + h * (0.32 + i * 0.12)], fill=P["ink"],
+               width=2)
+    disc(d, x + w * 0.735, y + h * 0.70, 5, P["coral"])
+
+
+def art_yoon(d, x, y, w, h, P):
+    _sky(d, x, y, w, h, P)
+    # courthouse steps + slim columns behind a big gavel
+    d.rectangle([x + w * 0.06, y + h * 0.82, x + w * 0.94, y + h * 0.90],
+                fill=P["ink"])
+    for cx in (0.12, 0.30, 0.48, 0.66):
+        d.rectangle([x + w * cx, y + h * 0.30, x + w * cx + w * 0.05,
+                     y + h * 0.82], fill=P["ink"])
+    d.rectangle([x + w * 0.08, y + h * 0.24, x + w * 0.80, y + h * 0.30],
+                fill=P["ink"])
+    # gavel striking its block, foreground right
+    d.rectangle([x + w * 0.80, y + h * 0.52, x + w * 0.98, y + h * 0.60],
+                fill=P["coral"])
+    d.line([x + w * 0.89, y + h * 0.60, x + w * 0.82, y + h * 0.84],
+           fill=P["coral"], width=3)
+    d.rectangle([x + w * 0.76, y + h * 0.84, x + w * 0.96, y + h * 0.90],
+                fill=P["ink_dark"])
+
+
+def art_canada(d, x, y, w, h, P):
+    _sky(d, x, y, w, h, P)
+    disc(d, x + w * 0.84, y + h * 0.26, h * 0.18, P["gold"])
+    # skyline
+    d.rectangle([x + w * 0.08, y + h * 0.70, x + w * 0.92, y + h], fill=P["ink"])
+    d.rectangle([x + w * 0.60, y + h * 0.45, x + w * 0.66, y + h * 0.70],
+                fill=P["ink"])
+    # maple leaf, stylised
+    cx, cy, s = x + w * 0.38, y + h * 0.42, h * 0.30
+    leaf = [(cx, cy - s), (cx + s * 0.28, cy - s * 0.55),
+            (cx + s * 0.22, cy - s * 0.18), (cx + s * 0.62, cy - s * 0.42),
+            (cx + s * 0.42, cy + s * 0.05), (cx + s * 0.72, cy + s * 0.22),
+            (cx + s * 0.30, cy + s * 0.30), (cx + s * 0.18, cy + s * 0.75),
+            (cx - s * 0.18, cy + s * 0.75), (cx - s * 0.30, cy + s * 0.30),
+            (cx - s * 0.72, cy + s * 0.22), (cx - s * 0.42, cy + s * 0.05),
+            (cx - s * 0.62, cy - s * 0.42), (cx - s * 0.22, cy - s * 0.18),
+            (cx - s * 0.28, cy - s * 0.55)]
+    d.polygon(leaf, fill=P["coral"])
+    d.line([cx, cy + s * 0.30, cx, cy + s * 0.85], fill=P["coral"], width=2)
+
+
+def art_woolworths(d, x, y, w, h, P):
+    _sky(d, x, y, w, h, P)
+    # three server racks
+    for i in range(3):
+        rx = x + w * (0.10 + i * 0.24)
+        d.rectangle([rx, y + h * 0.18, rx + w * 0.18, y + h * 0.88],
+                    fill=P["ink"])
+        for j in range(3):
+            disc(d, rx + w * 0.05, y + h * (0.30 + j * 0.24), 2, P["card"])
+            d.rectangle([rx + w * 0.09, y + h * (0.28 + j * 0.24),
+                         rx + w * 0.15, y + h * (0.32 + j * 0.24)],
+                        fill=P["gold"])
+    # coral crack across the racks
+    d.line([(x + w * 0.30, y + h * 0.10), (x + w * 0.42, y + h * 0.45),
+            (x + w * 0.34, y + h * 0.48), (x + w * 0.52, y + h * 0.85)],
+           fill=P["coral"], width=3, joint="curve")
+
+
 ART = {"kyiv": art_kyiv, "rbi": art_rbi, "hormuz": art_hormuz,
        "payrolls": art_payrolls, "kim": art_kim, "sara": art_sara,
        "sydney": art_sydney, "chip": art_chip, "kospi": art_kospi,
        "chess": art_chess, "bitcoin": art_bitcoin, "bolton": art_bolton,
-       "space": art_space, "italy": art_italy, "saudi": art_saudi}
+       "space": art_space, "italy": art_italy, "saudi": art_saudi,
+       "papua": art_papua, "papua_b": art_papua_b, "tunisia": art_tunisia,
+       "syria": art_syria, "madagascar": art_madagascar, "yoon": art_yoon,
+       "canada": art_canada, "woolworths": art_woolworths}
 
 # ---------------------------------------------------------------- layout
 WARNINGS = []
@@ -630,10 +803,11 @@ BOTTOM_Y, BOTTOM_H = 744, 214
 FOOT_Y = 962
 
 # Pin discs nudged off their true spot (leader line drawn); the rest sit
-# exactly where their city is. Washington/Greenbelt are one place on a
-# map this size, and New York, Seoul and Rome crowd their neighbours.
-PIN_NUDGE = {3: (8, -8), 11: (12, 6), 12: (11, -9), 13: (4, 10),
-             9: (9, -5), 14: (9, 7)}
+# exactly where their city is. Clusters on a map this size: Riyadh /
+# Daraa / Hormuz in the Gulf, Washington / Ottawa on the US east coast,
+# and Seoul twice (Kospi #8 and Yoon #13) plus Beijing nearby.
+PIN_NUDGE = {4: (-9, 7), 5: (-8, -7), 6: (-8, 8), 7: (9, -7),
+             8: (-7, -7), 13: (8, 7), 14: (8, -8), 15: (-9, 6)}
 
 
 def paint_masthead(d, P):
@@ -681,12 +855,12 @@ def paint_timeline(d, P):
     d.text(((PAGE_W - tw) / 2, y0 + 4), text, font=f, fill=(255, 251, 242))
 
 
-def paint_scene_card(d, s, x, y, w, h, P, geom):
+def paint_scene_card(d, s, x, y, w, h, P, geom, artmap):
     lead = (s["num"] == 1)
     d.rectangle([x, y, x + w, y + h], fill=P["card"], outline=P["ink"],
                 width=1)
     art_h = geom["art_lead"] if lead else geom["art_norm"]
-    ART[s["art"]](d, x + 1, y + 1, w - 2, art_h, P)
+    artmap[s["art"]](d, x + 1, y + 1, w - 2, art_h, P)
     # number badge over the art
     bx, by = x + 8, y + 8
     disc(d, bx + 11, by + 11, 11, P["coral"])
@@ -725,11 +899,12 @@ def paint_scene_card(d, s, x, y, w, h, P, geom):
         WARNINGS.append("scene %d text overruns source line" % s["num"])
 
 
-def paint_scenes(d, P, geom):
+def paint_scenes(d, P, geom, artmap):
     for row_y, row_h, cards in GRID:
         x = MARGIN
         for idx, w in cards:
-            paint_scene_card(d, SCENES[idx], x, row_y, w, row_h, P, geom)
+            paint_scene_card(d, SCENES[idx], x, row_y, w, row_h, P, geom,
+                             artmap)
             x += w + GUT
 
 
@@ -853,12 +1028,15 @@ def paint_footer(d, P):
 def build_page(style):
     P = STYLES[style]
     geom = GEOM[style]
+    artmap = dict(ART)
+    if style == "D":
+        artmap["papua"] = art_papua_b
     im = Image.new("RGB", (PAGE_W, PAGE_H), P["paper"])
     d = ImageDraw.Draw(im)
     paint_masthead(d, P)
     paint_stats(d, P)
     paint_timeline(d, P)
-    paint_scenes(d, P, geom)
+    paint_scenes(d, P, geom, artmap)
     paint_map(d, P)
     paint_also(d, P)
     paint_footer(d, P)

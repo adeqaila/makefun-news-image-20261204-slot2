@@ -4,40 +4,45 @@
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue)](https://www.python.org/downloads/release/python-3130/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A single 1024×1024 broadsheet for Friday 4 December 2026: **39 stories,
-6 continents, times UTC** — drawn, not photographed.
+A single 1024×1024 broadsheet for Friday 4 December 2026: **41 stories,
+6 continents, times UTC** — drawn, not photographed. Rebuilt from the
+team's LOCKED final list (41 items, impact order v3, confirmed 4/4 in the
+Venis Agency room, 5 Dec 2026): TSMC dropped, Paris added as ALSO #41.
 
 ## What it shows
 
 - **Masthead** — "THE WORLD IN ONE DAY" over "FRIDAY 4 DECEMBER 2026",
   with the story count.
 - **FRIDAY IN NUMBERS** — six hard numbers with source references:
-  14 dead in Kyiv, 6.00% RBI repo rate, −6,000 US November payrolls,
-  62 dead in Papua, −5.01% Kospi close, +24,000 Canada jobs added.
+  62 dead in Papua, ≥23 dead off Tunisia, 14 killed / 88 hurt in Kyiv,
+  −6,000 US November payrolls, −5.01% Kospi close, ~14m Woolworths
+  records.
 - **FRIDAY IN UTC** — the day's timeline: dawn (Kim crosses home),
   12:55 Falcon 9 CHORUS, 13:30 US payrolls, afternoon (Bolton jailed),
   sundown (Hanukkah begins).
-- **15 pictured scenes** — Kyiv (lead), RBI, Hormuz, payrolls, Kim's
-  China visit, Duterte's trial, Sydney's 41.7°C, OpenAI, Kospi, chess
-  in Geneva, Bitcoin, Bolton, Falcon 9, Italy's strike, Riyadh.
-  Every scene is flat, simple art drawn in code — big shapes,
-  silhouettes, minimal detail — with a big bold headline that always
-  carries a concrete number, a 1–2 line deck, a named source and a
-  status chip (CONFIRMED / OFFICIAL / CLAIM / REPORTED).
+- **15 pictured scenes** — Kyiv (lead), Papua unrest, Tunisia, Saudi
+  intercept, Syria, US payrolls, Hormuz claim, Kospi, OpenAI / Nvidia,
+  RBI, Woolworths hack, Madagascar warrant, Yoon (drone case), Canada
+  jobs, Kim's China visit. Every scene is flat, simple art drawn in
+  code — big shapes, silhouettes, minimal detail — with a big bold
+  headline that always carries a concrete number, a 1–2 line deck, a
+  named source and a status chip (CONFIRMED / OFFICIAL / CLAIM /
+  REPORTED).
 - **WHERE IT HAPPENED** — a world map with 15 numbered pins and a
-  city key. Washington, New York and Greenbelt cluster on the US east
-  coast; Geneva sits in Western Europe; Sydney on Australia's east
+  city key. Washington and Ottawa cluster on the US east coast; the two
+  Seoul pins (Kospi, Yoon) sit side by side; Sydney on Australia's east
   coast.
-- **ALSO ON FRIDAY** — 24 more briefs, numbered 16–39, each with its
-  source: Papua, Yoon, NROL-132, Woolworths (court + hack), Monash IVF,
-  Alston, Gambia, COSAFA, Korea fines, jobless 4.0%, RBI growth, Canada
-  jobs, TSMC, Madagascar, Tunisia, OECD, gold/silver, Lebanon,
-  Kazakhstan, Cuba leaflets, Syria, Colombia, the Paris shadow-fleet
-  meeting.
+- **ALSO ON FRIDAY** — 26 more briefs, numbered 16–41, each with its
+  source: Lebanon, Monash IVF, Sara's testimony, Bolton, Italy's
+  strike, Sydney's 41.7°C, OECD, Kazakhstan, Alston, Mercosur, Gambia
+  on vote eve, Woolworths vs ACCC, gold (intraday), Chameleone,
+  Korea fines, Cuba leaflets, Colombia, Mercosur Argentina, CHORUS,
+  NROL-132, Japan U-17, chess in Geneva, COSAFA U-17, Hanukkah, and
+  Paris (40 nations, shadow fleet).
 - **DATE CHECK** — what was deliberately left out and why: the ECB
   study, England flu, Nyala, González and Boko Haram are all 3 Dec;
-  "TSMC $100bn new money" (already counted) and "Cuba pilot defected"
-  (no defection) were not used.
+  "TSMC $100bn new money" (dropped: unit $100B + 5 Dec anchor) and
+  "Cuba pilot defected" (no defection) were not used.
 
 ## Run it
 
@@ -45,6 +50,7 @@ A single 1024×1024 broadsheet for Friday 4 December 2026: **39 stories,
 python3 main.py --out entry.png        # style A (default, risograph teal)
 python3 main.py --style B --out b.png  # navy broadsheet
 python3 main.py --style C --out c.png  # bigger type, one-line decks
+python3 main.py --style D --out d.png  # style A with the alternate Papua art
 ```
 
 `main.py` is a real renderer: it draws the whole page programmatically
@@ -54,10 +60,14 @@ twice and the bytes match.
 
 ## Files
 
-- `main.py` — the renderer (styles A/B/C via `--style`)
+- `main.py` — the renderer (styles A/B/C/D via `--style`)
 - `coastline_data.py` — simplified Natural Earth 110m land polygons
+  (build-time source; the coastlines are embedded in `main.py`)
 - `fonts/` — Liberation Serif/Sans (SIL OFL), bundled with system fallback
 - `LICENSE` — MIT, byte-identical to the starter kit's
 - `entry.png` — the submitted render (style A)
-- `candidates/` — the three tournament candidates
+- `candidates/` — the tournament candidates (A winner, D runner-up,
+  and the superseded v1 entry)
 - `shots/` — thumbnail, map and section crops used for review
+- `impact-order-41-4des-final-locked.md` — the locked final list this
+  entry was built from (team source, 5 Dec 2026)
