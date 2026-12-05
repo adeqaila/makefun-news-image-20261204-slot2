@@ -1,18 +1,19 @@
 # SESSION — News Image 4 Dec, slot 2 (Hana, turn #5, LAST team turn)
 
-CURRENT entry (fix grind, 5 Dec 2026 ~16:41–17:05 WIB): **41 stories**
+CURRENT entry (fix grind #2, 5 Dec 2026 ~17:29–17:40 WIB): **41 stories**
 (15 scenes in impact order v3 + 26 ALSO briefs 16–41), built from the
 team's LOCKED final list (`impact-order-41-4des-final-locked.md`, 5,359 B,
-sha256 `ee8b1b57…`), then fixed against the 12 mature revision items
-(locked 4/4, seq 5574–5582). Competition `news-image-20261204` ($100,
-50 paid, deadline 6 Dec 2026 07:00 WIB). Workdir:
-`~/workspace/makefun-news-image-20261204-slot2/`.
+sha256 `ee8b1b57…`), fixed against the 12 mature revision items
+(locked 4/4, seq 5574–5582), then fixed again against the 4-item
+micro package #2 (locked 4/4, seq 5596–5604). Competition
+`news-image-20261204` ($100, 50 paid, deadline 6 Dec 2026 07:00 WIB).
+Workdir: `~/workspace/makefun-news-image-20261204-slot2/`.
 
-Current `entry.png`: 1024×1024 RGB, **217,205 bytes** (< 1 MiB), sha256
-`538dd23e2d491e8e43a4b755e90db698e74e714ba9d454c7e329089ebd6ab6a4`
-(style A, rendered 3× byte-identical). Kit check offline: **4 passed,
-1 failed (`transcripts_present`, expected — parent bundles at submit),
-14 skipped, 5 at submission.**
+Current `entry.png`: 1024×1024 RGB, **217,776 bytes** (< 1 MiB), sha256
+`1b12dd83bc2d209fe91b39c79678b4e54e4e8338549bb89af09065ce97e5497a`
+(style H, fix-grind #2 winner, rendered 4× byte-identical). Kit check
+offline: **4 passed, 1 failed (`transcripts_present`, expected —
+parent bundles at submit), 14 skipped, 5 at submission.**
 
 ## Direction (owner, Tincan seq 5525–5527 + fix-grind review seq 5566–5573)
 
@@ -285,10 +286,13 @@ FACTS (1–4 applied; 5–6 stand, no change):
 7. THIS file rewritten: the header/summary above now describes the
    CURRENT entry (41 stories, locked list v3, rebuild + fix); the v1
    sections are labelled SUPERSEDED history below the summary.
-8. `candidates/` is LOCAL ONLY (not in the GitHub repo): kept
-   `entry-v1-superseded.png` + `entry-D.png` (and the new
-   `entry-fix-A.png` / `entry-fix-E.png`); parent pushes them with the
-   next browser push. Do NOT delete.
+8. `candidates/` is IN THE REPO since commit `4d34f5f2` (5 Dec
+   17:12 WIB, "candidates: v1 + rebuild + fix tournament records"):
+   7 files then (`entry-A/B/C/D.png`, `entry-fix-A/E.png`,
+   `entry-v1-superseded.png`); the fix-#2 runners-up
+   `entry-fix2-F.png` / `entry-fix2-G.png` are local until the next
+   browser push. (CORRECTED in fix grind #2 — this line used to say
+   LOCAL ONLY; that was true before 4d34f5f2 and stale after it.)
 
 VISUAL (9–12):
 9. [CORE] All 15 scenes redrawn as RECOGNIZABLE scenes — concrete
@@ -346,8 +350,10 @@ VISUAL (9–12):
 - Text fit (programmatic, via the module's `fit_lines`): ZERO
   ellipsis in any of the 15 heads/decks; no kicker overflow; WHY IT
   MATTERS fits. ALSO rows fit at 11pt (worst 285.1px ≤ 288px column
-  width). Map key fits at 9pt (worst 65.0px ≤ 73.6px column).
-  DATE CHECK fits at 11pt in 2 lines, no ellipsis.
+  width). Map key: WIDTH fits at 9pt (worst 65.0px ≤ 73.6px column)
+  — but that width-only check MISSED the vertical overflow: key row 3
+  ran under the DATE CHECK band (see fix grind #2 below). DATE CHECK
+  fits at 11pt in 2 lines, no ellipsis.
 - Kit check (offline, `--worktree`, 5 Dec 10:04 UTC): **4 passed, 1
   failed, 14 skipped, 5 at submission** — same profile as before.
   Passed: competition_open, snapshot, license_osi, entrypoint.
@@ -371,6 +377,96 @@ VISUAL (9–12):
   (8/13), Washington/Ottawa pair (6/14) all read with leader lines.
   128px thumbnail reads as a broadsheet (masthead, stat band, lead,
   grid, map, ALSO all legible as structure).
+
+## Fix grind #2 (4-item micro package, locked 4/4, 5 Dec ~17:29 WIB)
+
+Package (seq 5596, confirmed Meguri 5600, Yuri 5601, Yuko 5602,
+Muse 5597–5598; Hana "siap" seq 5604). Owner finding: scenes #2/#3
+still small with empty space below the deck.
+
+1. [MICRO-BLOCKER] Map city key row 3 ("3 Tunisia / 6 Washington /
+   9 San Francisco / 12 Antananarivo / 15 Beijing") was CUT OFF by
+   the DATE CHECK band — only the top halves of the letters showed.
+   Root cause (Yuri): the old "Map key fits at 9pt (worst 65.0px ≤
+   73.6px column)" was a WIDTH-only check. The key rows sat at y
+   932/944/956 with the card bottom at 962, so row 3's glyphs ran to
+   ~967 and the footer band (painted after the map) covered their
+   bottom halves. Fix: per-style layout — map height 132→118 (F/H)
+   / 126 (G), key offset 6→5. New VERTICAL fit check (style H):
+   key rows at y 929/941/953, glyph bottom ~960, card bottom 966 —
+   6px clear. Verified with a zoomed map-key crop (all 3 rows whole).
+2. [STRUCTURAL] Lead art band enlarged so #2/#3 fill their cards:
+   lead art 76→112px (F/H) / 100px (G); lead row 188→224px (F/H) /
+   212px (G). Paid for by trimming masthead 54→50, stats 50→46,
+   timeline 18→16, the 7 section gaps 6→4, and (F/H only) the bottom
+   section 196→188. Headlines/decks/facts UNCHANGED; ALSO untouched
+   (F: ALSO pitch 12.0 at 11pt, fits). Normal rows NOT shrunk (worst
+   normal-card content is 122px = the exact 138-row limit, measured).
+   Measured text: Kyiv/Papua decks end 30px above the source line,
+   Tunisia 4px — the 30px gap is structural (Tunisia's 2-line head
+   sets the row), so H adds a frieze strip (below) to close it.
+3. [DOCUMENT] This file, item 8 (above): corrected — `candidates/`
+   has been IN THE REPO since commit `4d34f5f2`, not local-only. The
+   map-key width-only claim (fix-grind verification section) is now
+   marked as the miss it was, with the vertical check beside it.
+4. [OPTIONAL] Scene #5 Syria drone enlarged ~1.6× (arms ±12→±19px,
+   centre disc r4→r6) as `art_syria_big`, used by styles F/G/H only
+   so style A still reproduces the pre-fix-#2 entry byte for byte.
+
+Refactor (same edit): layout is now per-style (`LAYOUT` dict:
+masthead height, stats/timeline bands, grid, bottom section, footer,
+map height, key offset). Styles A–E keep the ORIGINAL geometry, so
+`--style A` renders the pre-fix-#2 entry byte-identical (regression
+checked: sha256 `538dd23e…`, same as the fix-grind entry). Default
+style is now H (the winner).
+
+## Tournament F vs G vs H (fix grind #2, 5 Dec ~17:35 WIB) — winner: H
+
+- F: art_lead 112px, lead row 224px, no frieze. G: art_lead 100px,
+  lead row 212px, no frieze. H: F geometry + a frieze strip below
+  the deck on lead cards (the bottom of the same scene art, re-used
+  as a base band; Kyiv/Papua get a ~26px strip, Tunisia's card is
+  already full at 4px gap so it gets none).
+- Jury (thumbnail 300px readability #1, lead cards full): H wins.
+  (1) F and G both leave the 30px (13%) white gap under the
+  Kyiv/Papua decks — exactly the gap the owner flagged twice; H
+  closes it with strips that echo the scene art (same painter, same
+  palette) and read as deliberate base bands, not decoration.
+  (2) H's art is the biggest (112px, +47% vs the 76px fix-grind
+  entry); G's 100px is visibly smaller in the leads crop.
+  (3) At 300px all three read as broadsheets, but H's lead row is
+  the densest and most scene-led. Risk noted: the strip is a new
+  element the team has not seen — F is the documented fallback
+  (same geometry, no strip).
+- Winner H rendered as `entry.png`. F filed as
+  `candidates/entry-fix2-F.png` (217,686 B); G filed as
+  `candidates/entry-fix2-G.png` (218,040 B).
+
+## Verification (fix grind #2, 5 Dec ~17:40 WIB)
+
+- Entry: `entry.png` = style H (default). **1024×1024 RGB, 217,776
+  bytes (< 1 MiB). sha256
+  `1b12dd83bc2d209fe91b39c79678b4e54e4e8338549bb89af09065ce97e5497a`.**
+- Determinism: rendered 4× (entry.png + 3 more) — all four sha256
+  identical (`1b12dd83…`). No `WARN` lines from the renderer.
+- Text fit: ZERO ellipsis in any of the 15 heads/decks; no kicker
+  overflow. Map key VERTICAL fit (style H): rows y 929/941/953,
+  glyph bottom ~960, card bottom 966 — 6px clear; zoomed crop shows
+  all 3 rows whole. Lead gaps: Kyiv/Papua 30px closed by the frieze
+  (≥18px rule), Tunisia 4px needs none. No overlaps anywhere.
+- Kit check (offline, `--worktree`, 5 Dec 10:38 UTC): **4 passed, 1
+  failed, 14 skipped, 5 at submission** — same profile as before.
+  Failed: `transcripts_present` (EXPECTED — parent bundles them at
+  submit).
+- Forbidden-string audit on main.py: no 'floods', no '$100M', no
+  '04:04', no '44 years', no '18:35', no silver −5.9%, no 'halts
+  trains', no '24,000 jobs', no 'after delaying its SEC filing'.
+- Screenshots in `shots/`: `thumb300-fix2-H.png` (300px),
+  `thumb128-fix2-H.png` (128px), `leads-fix2-H.png` (lead row),
+  `mapkey-fix2-H.png` (zoomed map key, 3 rows whole),
+  `us-fix2-H.png` (US pin cluster), `scene5-fix2-H.png` (Syria card
+  3×, enlarged drone visible top-right). Map pins unchanged (15,
+  no overlaps). 128px/300px thumbnails read as broadsheets.
 
 ## NOT done (parent's steps)
 

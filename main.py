@@ -10,7 +10,10 @@ The renderer is deliberately self-contained: fonts are bundled in fonts/
 (SIL OFL Liberation), coastlines are embedded below as data, and the
 output is a single deterministic PNG. Run it twice and the bytes match.
 
-    python3 main.py [--style A|B|C] [--out PATH]
+    python3 main.py [--style A|B|C|D|E|F|G|H] [--out PATH]
+
+Default style is H (fix-grind #2 winner). Style A still reproduces
+the pre-fix-#2 entry byte for byte (regression check).
 
 Style A (default) is the risograph broadsheet: deep teal ink, coral
 accent, gold rule, warm cream paper. Style B is a navy broadsheet.
@@ -18,7 +21,12 @@ Style C is A with taller art and one-line decks (roomier cards).
 Style D is A with the alternate Papua composition (tents + mountains).
 Style E is A with alternative lead compositions (Kyiv flag left,
 Papua village street, Tunisia boat right) for the fix-grind
-tournament.
+tournament. Style F is A with a taller lead art band (112px, lead
+row 224px) and a shorter map so the city key fits vertically.
+Style G is A with a moderately taller lead art band (100px, lead
+row 212px) and the same map-key fix; both F and G enlarge the
+Syria drone. Style H is F plus a frieze strip below the deck on
+lead cards (an echo of the bottom of the scene art).
 
 Rebuilt from the LOCKED final list
 (impact-order-41-4des-final-locked.md, 41 items, impact order v3):
@@ -31,6 +39,14 @@ thin abstract strips); lead art 62→76px, normal art 34→44px; Kyiv
 flag recoloured blue-over-yellow; Canada +23,900; Italy "disrupts";
 scene 9 deck corrected (Nvidia fell, then the filing delay) with
 Nasdaq −2.37% and $138.81 on the card; ALSO at 11pt.
+
+Fix grind #2 (4-item micro package, locked 4/4, 5 Dec 2026): map city
+key row 3 no longer cut off by the DATE CHECK band (map shorter,
+key moved up — vertical fit, not just width); lead art band grown so
+scenes #2 Papua and #3 Tunisia fill their cards (styles F/G:
+art_lead 100/112px, taller lead row, top sections trimmed to pay for
+it); Syria drone enlarged (styles F/G only); SESSION.md item 8
+corrected (candidates/ in repo since 4d34f5f2).
 """
 import argparse
 import math
@@ -75,6 +91,26 @@ STYLES = {
         sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
         datecheck=(238, 222, 178),
     ),
+    # F and G share A's palette (same colours, different geometry).
+    "F": dict(
+        paper=(246, 238, 221), card=(255, 251, 242), ink=(14, 74, 74),
+        ink_dark=(18, 48, 46), coral=(228, 87, 46), gold=(217, 164, 65),
+        sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
+        datecheck=(238, 222, 178),
+    ),
+    "G": dict(
+        paper=(246, 238, 221), card=(255, 251, 242), ink=(14, 74, 74),
+        ink_dark=(18, 48, 46), coral=(228, 87, 46), gold=(217, 164, 65),
+        sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
+        datecheck=(238, 222, 178),
+    ),
+    # H shares A's palette too (F geometry + frieze strip, see GEOM).
+    "H": dict(
+        paper=(246, 238, 221), card=(255, 251, 242), ink=(14, 74, 74),
+        ink_dark=(18, 48, 46), coral=(228, 87, 46), gold=(217, 164, 65),
+        sea=(222, 233, 226), land=(14, 74, 74), tint=(232, 226, 205),
+        datecheck=(238, 222, 178),
+    ),
 }
 # C differs from A only in card geometry (bigger type, one-line decks).
 # D is A with the alternate Papua composition (tents + mountains).
@@ -90,6 +126,16 @@ GEOM = {
               deck_lead=11, deck_norm=10, deck_lines=2),
     "E": dict(art_lead=76, art_norm=44, head_lead=21, head_norm=15,
               deck_lead=11, deck_norm=10, deck_lines=2),
+    # Fix grind #2: taller lead art so #2/#3 fill their cards.
+    # F: art 112px, lead row 224px. G: art 100px, lead row 212px.
+    "F": dict(art_lead=112, art_norm=44, head_lead=21, head_norm=15,
+              deck_lead=11, deck_norm=10, deck_lines=2),
+    "G": dict(art_lead=100, art_norm=44, head_lead=21, head_norm=15,
+              deck_lead=11, deck_norm=10, deck_lines=2),
+    # H: F geometry + a frieze strip below the deck on lead cards
+    # (echoes the bottom of the scene art; see paint_scene_card).
+    "H": dict(art_lead=112, art_norm=44, head_lead=21, head_norm=15,
+              deck_lead=11, deck_norm=10, deck_lines=2, frieze=True),
 }
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -875,6 +921,33 @@ def art_syria(d, x, y, w, h, P):
         disc(d, dx + ox, dy, 3, P["gold"])
 
 
+def art_syria_big(d, x, y, w, h, P):
+    """Fix grind #2: same scene as art_syria, drone ~1.6x bigger so it
+    reads at thumbnail size (styles F/G only)."""
+    _sky(d, x, y, w, h, P)
+    disc(d, x + w * 0.88, y + h * 0.22, h * 0.16, P["gold"])
+    # dunes filling the bottom 60%, full width
+    d.polygon([(x, y + h), (x, y + h * 0.58), (x + w * 0.30, y + h * 0.42),
+               (x + w * 0.65, y + h * 0.66), (x + w, y + h * 0.50),
+               (x + w, y + h)], fill=P["ink"])
+    d.polygon([(x, y + h), (x + w * 0.45, y + h * 0.72),
+               (x + w, y + h * 0.62), (x + w, y + h)], fill=P["ink_dark"])
+    # BIG watchtower, left
+    d.rectangle([x + w * 0.08, y + h * 0.30, x + w * 0.22, y + h * 0.96],
+                fill=P["ink"])
+    d.rectangle([x + w * 0.04, y + h * 0.18, x + w * 0.26, y + h * 0.32],
+                fill=P["ink"])
+    d.rectangle([x + w * 0.10, y + h * 0.22, x + w * 0.20, y + h * 0.28],
+                fill=P["card"])
+    # BIGGER drone overhead, right (arms +-19px, centre r6)
+    dx, dy = x + w * 0.68, y + h * 0.24
+    d.line([dx - 19, dy, dx + 19, dy], fill=P["coral"], width=5)
+    d.line([dx, dy - 9, dx, dy + 9], fill=P["coral"], width=5)
+    disc(d, dx, dy, 6, P["ink_dark"])
+    for ox in (-19, 19):
+        disc(d, dx + ox, dy, 4, P["gold"])
+
+
 def art_madagascar(d, x, y, w, h, P):
     _sky(d, x, y, w, h, P)
     # island silhouette, left
@@ -990,6 +1063,56 @@ GRID = [
 ]
 BOTTOM_Y, BOTTOM_H = 766, 196
 FOOT_Y = 962
+# Per-style vertical layout. A/B/C/D/E share the original stack; F and G
+# pay for the taller lead row by trimming the masthead (54->50), stats
+# (50->46), timeline (18->16) and the 7 section gaps (6->4), plus F
+# trims the bottom section (196->188). The map key is a VERTICAL fit:
+# key rows sit at ky, ky+12, ky+24 (9pt) and the glyph bottom must clear
+# the card bottom (bottom_y + bottom_h) — the old width-only check
+# ("worst 65.0px <= 73.6px column") missed that row 3 ran under the
+# DATE CHECK band. F: key rows 929/941/953, glyph bottom ~960, card
+# bottom 966 (6px clear). G: key rows 925/937/949, glyph bottom ~956,
+# card bottom 962 (6px clear). A keeps the old (buggy) geometry so
+# --style A still reproduces the pre-fix entry byte for byte.
+LAYOUT = {
+    "A": dict(mast_h=54, stat=(60, 110), time=(116, 134), grid=GRID,
+              bottom=(BOTTOM_Y, BOTTOM_H), foot=FOOT_Y, map_mh=132,
+              key_off=6),
+    "B": dict(mast_h=54, stat=(60, 110), time=(116, 134), grid=GRID,
+              bottom=(BOTTOM_Y, BOTTOM_H), foot=FOOT_Y, map_mh=132,
+              key_off=6),
+    "C": dict(mast_h=54, stat=(60, 110), time=(116, 134), grid=GRID,
+              bottom=(BOTTOM_Y, BOTTOM_H), foot=FOOT_Y, map_mh=132,
+              key_off=6),
+    "D": dict(mast_h=54, stat=(60, 110), time=(116, 134), grid=GRID,
+              bottom=(BOTTOM_Y, BOTTOM_H), foot=FOOT_Y, map_mh=132,
+              key_off=6),
+    "E": dict(mast_h=54, stat=(60, 110), time=(116, 134), grid=GRID,
+              bottom=(BOTTOM_Y, BOTTOM_H), foot=FOOT_Y, map_mh=132,
+              key_off=6),
+    "F": dict(mast_h=50, stat=(54, 100), time=(104, 120),
+              grid=[(124, 224, [(0, 500), (1, 240), (2, 240)]),
+                    (352, 138, [(3, 243), (4, 243), (5, 243), (6, 243)]),
+                    (494, 138, [(7, 243), (8, 243), (9, 243), (10, 243)]),
+                    (636, 138, [(11, 243), (12, 243), (13, 243),
+                                (14, 243)])],
+              bottom=(778, 188), foot=966, map_mh=118, key_off=5),
+    "G": dict(mast_h=50, stat=(54, 100), time=(104, 120),
+              grid=[(124, 212, [(0, 500), (1, 240), (2, 240)]),
+                    (340, 138, [(3, 243), (4, 243), (5, 243), (6, 243)]),
+                    (482, 138, [(7, 243), (8, 243), (9, 243), (10, 243)]),
+                    (624, 138, [(11, 243), (12, 243), (13, 243),
+                                (14, 243)])],
+              bottom=(766, 196), foot=962, map_mh=126, key_off=5),
+    # H reuses F's layout (same stack, same map-key fix).
+    "H": dict(mast_h=50, stat=(54, 100), time=(104, 120),
+              grid=[(124, 224, [(0, 500), (1, 240), (2, 240)]),
+                    (352, 138, [(3, 243), (4, 243), (5, 243), (6, 243)]),
+                    (494, 138, [(7, 243), (8, 243), (9, 243), (10, 243)]),
+                    (636, 138, [(11, 243), (12, 243), (13, 243),
+                                (14, 243)])],
+              bottom=(778, 188), foot=966, map_mh=118, key_off=5),
+}
 
 # Pin discs nudged off their true spot (leader line drawn); the rest sit
 # exactly where their city is. Clusters on a map this size: Riyadh /
@@ -999,19 +1122,20 @@ PIN_NUDGE = {4: (-9, 7), 5: (-8, -7), 6: (-8, 8), 7: (9, -7),
              8: (-7, -7), 13: (8, 7), 14: (8, -8), 15: (-9, 6)}
 
 
-def paint_masthead(d, P):
-    d.rectangle([0, 0, PAGE_W, 54], fill=P["ink"])
+def paint_masthead(d, P, L):
+    d.rectangle([0, 0, PAGE_W, L["mast_h"]], fill=P["ink"])
     d.text((MARGIN, 6), "THE WORLD IN ONE DAY", font=font("serif_b", 28),
            fill=(255, 251, 242))
-    d.text((MARGIN, 40), "%d STORIES · 6 CONTINENTS · TIMES UTC" % TOTAL,
+    d.text((MARGIN, L["mast_h"] - 14),
+           "%d STORIES · 6 CONTINENTS · TIMES UTC" % TOTAL,
            font=font("sans_b", 10), fill=P["gold"])
     date = "FRIDAY 4 DECEMBER 2026"
     d.text((PAGE_W - MARGIN, 13), date, font=font("serif_b", 22),
            fill=(255, 251, 242), anchor="ra")
 
 
-def paint_stats(d, P):
-    y0, y1 = 60, 110
+def paint_stats(d, P, L):
+    y0, y1 = L["stat"]
     d.rectangle([MARGIN, y0, PAGE_W - MARGIN, y1], fill=P["card"],
                 outline=P["ink"], width=1)
     cw = CW / 6.0
@@ -1032,8 +1156,8 @@ def paint_stats(d, P):
                fill=P["ink_dark"])
 
 
-def paint_timeline(d, P):
-    y0, y1 = 116, 134
+def paint_timeline(d, P, L):
+    y0, y1 = L["time"]
     d.rectangle([0, y0, PAGE_W, y1], fill=P["ink_dark"])
     parts = ["FRIDAY IN UTC"]
     for tag, what in TIMELINE:
@@ -1080,6 +1204,19 @@ def paint_scene_card(d, s, x, y, w, h, P, geom, artmap):
         cur += 13
     # source + chip pinned to the card bottom
     sy = y + h - 14
+    # Fix grind #2, styles with frieze (H): second art element below
+    # the deck — a strip echoing the bottom of the scene art, filling
+    # the gap above the source line. Only when there is room (>= 18px);
+    # Tunisia's card is already full (4px gap), so it gets no strip.
+    if lead and geom.get("frieze"):
+        rem = sy - cur - 4
+        if rem >= 18:
+            strip = Image.new("RGB", (w - 2, art_h), P["paper"])
+            td = ImageDraw.Draw(strip)
+            artmap[s["art"]](td, 0, 0, w - 2, art_h, P)
+            d._image.paste(strip.crop((0, art_h - rem, w - 2, art_h)),
+                           (x + 1, cur + 2))
+            cur += rem + 2
     d.text((x + 8, sy), s["src"], font=font("sans_b", 8), fill=P["ink"])
     fchip = font("sans_b", 8)
     cw = int(d.textlength(s["chip"], font=fchip)) + 10
@@ -1088,8 +1225,8 @@ def paint_scene_card(d, s, x, y, w, h, P, geom, artmap):
         WARNINGS.append("scene %d text overruns source line" % s["num"])
 
 
-def paint_scenes(d, P, geom, artmap):
-    for row_y, row_h, cards in GRID:
+def paint_scenes(d, P, geom, artmap, L):
+    for row_y, row_h, cards in L["grid"]:
         x = MARGIN
         for idx, w in cards:
             paint_scene_card(d, SCENES[idx], x, row_y, w, row_h, P, geom,
@@ -1097,14 +1234,14 @@ def paint_scenes(d, P, geom, artmap):
             x += w + GUT
 
 
-def paint_map(d, P):
-    x0, y0, w, h = MARGIN, BOTTOM_Y, 384, BOTTOM_H
+def paint_map(d, P, L):
+    x0, y0, w, h = MARGIN, L["bottom"][0], 384, L["bottom"][1]
     d.rectangle([x0, y0, x0 + w, y0 + h], fill=P["card"], outline=P["ink"],
                 width=1)
     d.text((x0 + 8, y0 + 5), "WHERE IT HAPPENED", font=font("sans_b", 12),
            fill=P["ink"])
     d.rectangle([x0 + 8, y0 + 22, x0 + w - 8, y0 + 23], fill=P["gold"])
-    mx, my, mw, mh = x0 + 4, y0 + 28, w - 8, 132
+    mx, my, mw, mh = x0 + 4, y0 + 28, w - 8, L["map_mh"]
     lat_top, lat_bot = 70.0, -38.5
 
     def proj(lon, lat):
@@ -1133,8 +1270,10 @@ def paint_map(d, P):
         nf = font("sans_b", 8)
         d.text((cx, cy), str(s["num"]), font=nf, fill=(255, 255, 255),
                anchor="mm")
-    # key: five columns under the map
-    ky = my + mh + 6
+    # key: five columns under the map. Rows at ky, ky+12, ky+24 (9pt);
+    # the glyph bottom of row 3 must clear the card bottom (y0 + h) —
+    # see LAYOUT: this is a vertical fit, not the old width-only check.
+    ky = my + mh + L["key_off"]
     col_w = (w - 16) / 5.0
     fk = font("sans", 9)
     for i, s in enumerate(SCENES):
@@ -1145,8 +1284,9 @@ def paint_map(d, P):
                fill=P["ink_dark"])
 
 
-def paint_also(d, P):
-    x0, y0, w, h = 406, BOTTOM_Y, PAGE_W - MARGIN - 406, BOTTOM_H
+def paint_also(d, P, L):
+    x0, y0, w, h = 406, L["bottom"][0], PAGE_W - MARGIN - 406, \
+        L["bottom"][1]
     d.rectangle([x0, y0, x0 + w, y0 + h], fill=P["card"], outline=P["ink"],
                 width=1)
     d.text((x0 + 8, y0 + 5), "ALSO ON FRIDAY", font=font("sans_b", 12),
@@ -1183,7 +1323,8 @@ def paint_also(d, P):
                fill=P["ink_dark"])
 
 
-def paint_footer(d, P):
+def paint_footer(d, P, L):
+    FOOT_Y = L["foot"]
     d.rectangle([MARGIN, FOOT_Y, PAGE_W - MARGIN, FOOT_Y + 27],
                 fill=P["datecheck"])
     f = font("sans", 11)
@@ -1217,6 +1358,7 @@ def paint_footer(d, P):
 def build_page(style):
     P = STYLES[style]
     geom = GEOM[style]
+    L = LAYOUT[style]
     artmap = dict(ART)
     if style == "D":
         artmap["papua"] = art_papua_b
@@ -1224,21 +1366,23 @@ def build_page(style):
         artmap["kyiv"] = art_kyiv_alt
         artmap["papua"] = art_papua_alt
         artmap["tunisia"] = art_tunisia_alt
+    if style in ("F", "G", "H"):
+        artmap["syria"] = art_syria_big
     im = Image.new("RGB", (PAGE_W, PAGE_H), P["paper"])
     d = ImageDraw.Draw(im)
-    paint_masthead(d, P)
-    paint_stats(d, P)
-    paint_timeline(d, P)
-    paint_scenes(d, P, geom, artmap)
-    paint_map(d, P)
-    paint_also(d, P)
-    paint_footer(d, P)
+    paint_masthead(d, P, L)
+    paint_stats(d, P, L)
+    paint_timeline(d, P, L)
+    paint_scenes(d, P, geom, artmap, L)
+    paint_map(d, P, L)
+    paint_also(d, P, L)
+    paint_footer(d, P, L)
     return im
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--style", choices=sorted(STYLES), default="A")
+    ap.add_argument("--style", choices=sorted(STYLES), default="H")
     ap.add_argument("--out", default=None,
                     help="output PNG (default: /output/entry.png)")
     args = ap.parse_args(argv)
